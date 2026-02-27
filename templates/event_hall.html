@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose a Hall Event</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='images/16.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      background-size: cover;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #624064;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 44px auto;
+      padding: 44px 38px 54px 38px;
+      border-radius: 48px;
+      background: rgba(255, 249, 244, 0.97);
+      border: 2.5px solid #eeb8b0;
+      box-shadow: 0 12px 40px 0 rgba(186,144,154,0.14);
+      text-align: center;
+    }
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 36px;
+      color: #c67599;
+      text-shadow: 0 2px 12px #ffe3ef90, 0 2px 6px #a87d95a0;
+      letter-spacing: 2px;
+    }
+
+    .event-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 34px;
+      margin-bottom: 24px;
+    }
+
+    .event-card {
+      background: #fcf0f7;
+      color: #624064;
+      border: 2.5px solid #eeb8b0;
+      box-shadow: 0 7px 28px #eeb8b015;
+      min-width: 200px;
+      padding: 38px 26px;
+      font-size: 1.21rem;
+      font-weight: 700;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: background 0.17s, box-shadow 0.15s, border-color 0.13s, color 0.12s;
+      user-select: none;
+      text-align: center;
+    }
+
+    .event-card:hover,
+    .event-card.selected {
+      background: #ffe4ee;
+      color: #a94564;
+      border-color: #ffe3ef;
+      box-shadow: 0 14px 36px #ffc6d480;
+    }
+    .back-btn {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    background:  rgba(22, 29, 43, 0.92);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #4b2c7399;
+    transition: background 0.2s ease;
+  }
+  .back-btn:hover {
+    background:  rgba(22, 29, 43, 0.92);
+  }
+  </style>
+</head>
+<body>
+    <button class="back-btn" onclick="location.href='/organize'">← Back</button>
+
+  <div class="container">
+    <div class="title">Choose a Hall Event to Organize</div>
+    <div class="event-list" id="eventList"></div>
+  </div>
+
+  <script>
+    const thisCategory = 'hall';
+
+    // Default Hall Events
+    const defaultEvents = [
+  { title: "Wedding", link: "/wedding-hall" },
+  { title: "Reception", link: "/reception-hall" },
+  { title: "Engagement", link: "/engagement-hall" },
+  { title: "Baby Shower", link: "/baby-hall" },
+  { title: "Birthday Party", link: "/birthday-hall" },
+  { title: "Anniversary", link: "/anniversary-hall" },
+  { title: "Award Ceremony", link: "/award-hall" },
+  { title: "Exhibition", link: "/exhibition-hall" }
+];
+
+
+    // Load Admin Data
+    function loadAdminData() {
+      const eventCards = JSON.parse(localStorage.getItem('eventCards') || '[]');
+      const deletedDefaults = JSON.parse(localStorage.getItem('deletedDefaults') || '{}');
+      return { eventCards, deletedDefaults };
+    }
+
+    // Merge Admin + Defaults
+    function getHallEvents() {
+      const { eventCards, deletedDefaults } = loadAdminData();
+      const deleted = (deletedDefaults['hall'] || []);
+      const customs = eventCards.filter(e => e.category === 'hall');
+      const filteredDefaults = defaultEvents.filter(e => !deleted.includes(e.title));
+      return [...filteredDefaults, ...customs];
+    }
+
+    // Render
+    function renderEvents() {
+      const wrap = document.getElementById('eventList');
+      wrap.innerHTML = '';
+      const events = getHallEvents();
+      if (events.length === 0) {
+        wrap.innerHTML = '<div style="color:#fff; font-weight:600;">No hall events available.</div>';
+        return;
+      }
+      events.forEach(e => {
+  // If admin or defaultEvents specify a direct route (like /alumni-school), use it
+  const link = e.link && e.link.trim()
+    ? e.link
+    : (e.title.toLowerCase().replace(/\s+/g, '_') + '_school.html');
+
+  wrap.innerHTML += `
+    <div class="event-card" onclick="window.location.href='${link}'">
+      ${e.title}
+    </div>
+  `;
+});
+    }
+
+    renderEvents();
+
+    // Auto-refresh if admin changes event list
+    window.addEventListener('storage', (e) => {
+      if (['eventCards', 'deletedDefaults'].includes(e.key)) {
+        renderEvents();
+      }
+    });
+  </script>
+</body>
+</html>

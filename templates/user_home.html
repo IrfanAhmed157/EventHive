@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome to EventHive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* BODY ONLY CHANGED: removed image, added rich gradient */
+    body {
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='images/6.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #2b1a3a;
+    }
+    .main-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px 60px 24px;
+    }
+    .welcome {
+      text-align: center;
+      font-size: 3.1rem;
+      font-weight: 800;
+      margin: 54px 0 24px 0;
+      color: #fff;
+      text-shadow: 0 6px 15px #640c96c2;
+      letter-spacing: 2px;
+    }
+    .desc {
+      max-width: 900px;
+      margin: 0 auto 48px auto;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: #d6b2ff;
+      text-align: center;
+      line-height: 1.65;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 36px;
+      justify-content: center;
+      margin-bottom: 30px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .nav-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 6px 40px #b47ce833;
+      width: 202px;
+      height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.16s;
+      border: 2px solid #d5baf3;
+      padding: 14px 0;
+      text-align: center;
+      user-select: none;
+    }
+    .nav-card:hover {
+      transform: translateY(-10px) scale(1.07);
+      box-shadow: 0 16px 40px #831cc950;
+      border-color: #8535c5;
+    }
+    .nav-icon {
+      font-size: 2.6rem;
+      margin-bottom: 13px;
+      color: #8535c5;
+    }
+    .nav-label {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #8535c5;
+      letter-spacing: 1px;
+    }
+    .topbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      font-weight: 700;
+      color: #eedbff;
+      font-size: 0.95rem;
+    }
+    .topbar a {
+      color: #eedbff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid #d6b2ff66;
+      border-radius: 10px;
+      backdrop-filter: blur(4px);
+    }
+    .topbar a:hover { background: #ffffff22; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    {% if session.get('user_name') %}
+      Hello, {{ session['user_name'] }} &nbsp;|&nbsp;
+    {% endif %}
+    <a href="/logout">Logout</a>
+  </div>
+
+  <div class="main-container">
+    <div class="welcome">
+      Welcome to EventHive!
+    </div>
+    <div class="desc">
+      We’re excited to have you here at <b>EventHive</b>, your go-to platform for discovering and organizing unforgettable events. Explore a wide range of possibilities, connect with our creative community, read real reviews, and dive into our best works! Our mission is to make every event memorable, effortless, and buzzing with energy. Whether you’re a guest, host, organizer, or enthusiast—this is the place to start your event journey.
+    </div>
+
+    <div class="nav-row">
+      <div class="nav-card" onclick="location.href='/organize';">
+        <div class="nav-icon">🎉</div>
+        <div class="nav-label">Organize</div>
+      </div>
+
+      <div class="nav-card" onclick="location.href='/participate';">
+        <div class="nav-icon">🤝</div>
+        <div class="nav-label">Participate</div>
+      </div>
+
+      <div class="nav-card" onclick="location.href='/my-events';">
+        <div class="nav-icon">✨</div>
+        <div class="nav-label">My Events</div>
+      </div>
+
+      <div class="nav-card" onclick="location.href='/work';">
+        <div class="nav-icon">📝</div>
+        <div class="nav-label">Works</div>
+      </div>
+
+      <div class="nav-card" onclick="location.href='review';">
+        <div class="nav-icon">⭐</div>
+        <div class="nav-label">Reviews</div>
+      </div>
+
+      <div class="nav-card" onclick="location.href='/about';">
+        <div class="nav-icon">ℹ️</div>
+        <div class="nav-label">About Us</div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Customer Reviews | EventHive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- your existing CSS (no changes) --- */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+      background: url("{{ url_for('static', filename='images/18.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      background-size: cover;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #4e4066;
+    }
+    .split-flex {
+      max-width: 1200px;
+      margin: 54px auto;
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+    }
+    .reviews-pane, .add-pane {
+      border-radius: 42px;
+      background: #fffafb;
+      box-shadow: 0 16px 44px #c8b2e525;
+      padding: 36px 34px;
+    }
+    .reviews-pane {
+      flex: 2;
+      min-width: 330px;
+      max-width: 700px;
+      border-right: 5px solid #a486e0;
+    }
+    .add-pane {
+      flex: 1;
+      min-width: 290px;
+      max-width: 360px;
+      position: sticky;
+      top: 45px;
+      align-self: flex-start;
+      background: #f7f3fd;
+      border-left: 5px solid #d8e3f7;
+      box-shadow: 0 4px 22px #ddc6ed34;
+    }
+    .title {
+      font-size: 2.13rem;
+      font-weight: 900;
+      color: #764da7;
+      margin-bottom: 17px;
+      text-shadow: 0 2px 14px #d6d0fa66;
+    }
+    .average {
+      margin: 12px auto 22px auto;
+      font-size: 1.17rem;
+      color: #ffaa44;
+      font-weight: 800;
+      background: #faf1ff;
+      border-radius: 11px;
+      padding: 9px 15px;
+      display:inline-block;
+      box-shadow: 0 2px 11px #e6d8fe19;
+    }
+    .star {
+      color: #ffaa00;
+      font-size: 1.17em;
+      margin-right: 2px;
+      position: relative; top: 1px;
+    }
+    .review-scrollbox {
+      max-height: 520px;
+      overflow-y: auto;
+      background: #f8f6fa;
+      border-radius: 13px;
+      box-shadow: 0 2px 8px #e6e1fc18;
+      padding: 10px 7px 7px 7px;
+    }
+    .review-list { list-style: none; padding: 0; margin: 0; }
+    .review-list li {
+      background: #f6f3fa; margin-bottom: 13px; padding: 15px 12px 11px 13px;
+      border-radius: 13px; box-shadow: 0 2px 10px #dbc6fa17;
+      color: #684b99; border-left: 3.5px solid #cca6f5;
+      font-size: 1.06rem; transition: box-shadow 0.18s;
+    }
+    .review-list li:hover {
+      box-shadow: 0 0 18px #e4b2ff4b;
+    }
+    .review-stars { margin-bottom: 2px; font-size: 1.09rem; color: #ffaa20; }
+    .review-info { font-size: 0.97rem; color: #bab4c0; margin-top: 2px; font-style: italic;}
+    .form-title {
+      font-weight:900; color:#7145a4; font-size:1.14rem;
+      margin-bottom:11px; letter-spacing:1.1px;
+    }
+    .add-pane label { font-weight:600; color:#6c57a7; margin-top:10px;}
+    .add-pane input, .add-pane textarea {
+      width: 93%; display:block; margin: 12px auto; padding: 10px 8px;
+      border-radius: 8px; border: 1.2px solid #bfa8e7; font-size: 1rem;
+      background: #f7f3fd; color: #6a528a; font-family: inherit;
+      resize: vertical; box-shadow: 0 2px 8px #ebe1fb21;
+    }
+    .star-input {
+      margin: 11px auto 14px auto; font-size: 1.53em; cursor: pointer; color: #ccd6f5; text-align: left; max-width:170px;
+    }
+    .star-input .star.selected { color: #ffaa00; text-shadow: 0 2px 10px #ffe3ba35; }
+    .add-pane button {
+      margin-top: 20px;
+      font-size: 1.16rem; font-weight: 700;
+      background: linear-gradient(90deg,#e6cff4 0%,#e0eaff 100%);
+      color: #7145a4; border:none; border-radius:11px;
+      padding: 12px 23px; box-shadow: 0 3px 13px #cab2cd28;
+      cursor:pointer; transition: background 0.18s, color 0.13s;
+      width:76%; margin-left: 12%;
+    }
+    .add-pane button:hover {
+      background: linear-gradient(90deg,#f7d2ff 0%,#cfe3ff 100%);
+      color: #b73098;
+    }
+    #submit-msg { margin-top:11px;color:#b73098;font-weight:700;text-align:center;}
+    @media (max-width: 990px) {
+      .split-flex { flex-direction: column; gap:27px;}
+      .reviews-pane, .add-pane {max-width:100%; min-width:0; border:none;}
+      .add-pane {position:static; top:0;}
+      .review-scrollbox {max-height:unset;}
+    }
+  </style>
+</head>
+<body>
+<div class="split-flex">
+  <div class="reviews-pane">
+    <div class="title">Customer Reviews</div>
+    <div class="average" id="average-rating"></div>
+    <div class="review-scrollbox">
+      <ul class="review-list" id="review-list"></ul>
+    </div>
+  </div>
+  <div class="add-pane">
+    <div class="form-title">Add Your Review</div>
+    <label for="name-input">Name</label>
+    <input id="name-input" type="text" maxlength="20" placeholder="Your name (optional)" />
+    <label for="review-input">Review</label>
+    <textarea id="review-input" rows="3" maxlength="160" placeholder="Share your experience..."></textarea>
+    <label>Rating:</label>
+    <div class="star-input" id="star-input">
+      <span class="star" data-star="1">&#9733;</span>
+      <span class="star" data-star="2">&#9733;</span>
+      <span class="star" data-star="3">&#9733;</span>
+      <span class="star" data-star="4">&#9733;</span>
+      <span class="star" data-star="5">&#9733;</span>
+    </div>
+    <button onclick="addReview()">Submit Review</button>
+    <div id="submit-msg"></div>
+  </div>
+</div>
+
+<script>
+  // Default reviews
+  const defaultReviews = [
+    {name:"Arjun",review:"Superb planning and beautiful decor!",rating:5,date:"2025-09-21"},
+    {name:"Priya",review:"Smooth process, professional team.",rating:5,date:"2025-07-28"},
+    {name:"James",review:"Responsive, creative, loved the arrangements.",rating:4,date:"2025-06-18"},
+    {name:"Sarah",review:"Great work at the office party.",rating:5,date:"2025-10-03"}
+  ];
+
+  function getStoredReviews() {
+    return JSON.parse(localStorage.getItem('eventHiveReviews') || '[]');
+  }
+
+  function saveStoredReviews(list) {
+    localStorage.setItem('eventHiveReviews', JSON.stringify(list));
+    // Trigger admin update
+    localStorage.setItem('reviewUpdateTimestamp', Date.now());
+  }
+
+  let reviews = [...defaultReviews, ...getStoredReviews()];
+
+  function renderReviews() {
+    const list = document.getElementById('review-list');
+    list.innerHTML = '';
+    reviews.slice().reverse().forEach(r => {
+      let stars = '';
+      for (let i = 0; i < r.rating; i++) stars += '<span class="star">&#9733;</span>';
+      for (let i = r.rating; i < 5; i++) stars += '<span class="star" style="color:#e0e0ec;">&#9733;</span>';
+      list.innerHTML += `<li>
+        <div class="review-stars">${stars}</div>
+        <div>${r.review}</div>
+        <div class="review-info">— ${r.name || "Anonymous"}, ${r.date}</div>
+      </li>`;
+    });
+    renderAverage();
+  }
+
+  function renderAverage() {
+    const avg = reviews.length ? (reviews.reduce((a,b) => a+b.rating,0)/reviews.length).toFixed(2) : "-";
+    let stars = '';
+    for (let i = 0; i < Math.floor(avg); i++) stars += '<span class="star">&#9733;</span>';
+    for (let i = Math.floor(avg); i < 5; i++) stars += '<span class="star" style="color:#e0e0ec">&#9733;</span>';
+    document.getElementById('average-rating').innerHTML = `Average Rating: ${avg} / 5 &nbsp; ${stars}`;
+  }
+
+  let selectedStars = 5;
+  document.querySelectorAll('#star-input .star').forEach(s => {
+    s.onclick = function() {
+      selectedStars = parseInt(this.getAttribute('data-star'));
+      document.querySelectorAll('#star-input .star').forEach((star,i) => {
+        star.classList.toggle('selected',i<selectedStars);
+      });
+    }
+  });
+
+  function addReview() {
+    const name = document.getElementById('name-input').value.trim();
+    const review = document.getElementById('review-input').value.trim();
+    if (!review) {
+      document.getElementById('submit-msg').innerText = "Please enter a review message.";
+      return;
+    }
+
+    const newReview = {
+      name: name || "Anonymous",
+      review,
+      rating: selectedStars,
+      date: new Date().toISOString().slice(0,10)
+    };
+
+    // Save to localStorage so admin can see it
+    const stored = getStoredReviews();
+    stored.push(newReview);
+    saveStoredReviews(stored);
+
+    reviews.push(newReview);
+    renderReviews();
+
+    document.getElementById('name-input').value = '';
+    document.getElementById('review-input').value = '';
+    selectedStars = 5;
+    document.querySelectorAll('#star-input .star').forEach((star,i) => {
+      star.classList.toggle('selected',i<selectedStars);
+    });
+    document.getElementById('submit-msg').innerText = "Thank you for your feedback!";
+    setTimeout(()=>document.getElementById('submit-msg').innerText='',2100);
+  }
+
+  renderReviews();
+</script>
+</body>
+</html>

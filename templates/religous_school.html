@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Religious Function - Registration & Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css?family=Montserrat:700,500,400&display=swap" rel="stylesheet" />
+<style>
+  @keyframes vibrantGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ff416c, #ff4b2b, #06beb6, #48b1bf);
+    background-size: 600% 600%;
+    animation: vibrantGradient 20s ease infinite;
+  }
+
+  .container {
+    background: #fff;
+    padding: 50px 60px;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    max-width: 530px;
+    width: 95%;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 2.8rem;
+    margin-bottom: 35px;
+    color: #ff416c;
+    font-weight: 700;
+    text-shadow: 0 0 15px #ff416c88;
+  }
+
+  .form-group {
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.16rem;
+    color: #333;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1.15rem;
+    border-radius: 20px;
+    border: 2px solid #ff416c;
+    background-color: #fff0f5;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  input:focus, select:focus {
+    border-color: #ff4b2b;
+    box-shadow: 0 0 20px #ff4b2b88;
+    background-color: #ffe0f0;
+  }
+
+  select[multiple] {
+    height: 90px;
+  }
+
+  .btn-main {
+    width: 100%;
+    padding: 17px 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    color: #fff;
+    box-shadow: 0 10px 40px #ff416caa;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+  }
+
+  .btn-main:hover {
+    background: #e93f2b;
+    box-shadow: 0 12px 44px #e93f2baa;
+  }
+
+  .summary {
+    background: #ffe4e9;
+    padding: 40px 50px;
+    border-radius: 28px;
+    margin-bottom: 40px;
+    box-shadow: 0 0 40px #ff416ccc;
+    font-size: 1.3rem;
+    color: #4a1f33;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .summary div {
+    margin-bottom: 20px;
+  }
+
+  .note {
+    margin-top: -18px;
+    margin-bottom: 28px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #e94b70;
+  }
+
+  .qr-section {
+    margin: 30px auto 50px;
+    background: #ffe1f2;
+    border-radius: 28px;
+    padding: 50px 50px;
+    max-width: 250px;
+    box-shadow: 0 0 46px #ff416caa;
+    text-align: center;
+  }
+
+  img.qr {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    border: 4px solid #ff416c;
+  }
+
+  .confirmation {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #e94b70;
+    text-shadow: 0 0 20px #e94b70cc;
+    margin-top: 50px;
+    text-align: center;
+  }
+  #summarySection, #scannerSection, #confirmationSection {
+    display: none;
+  }
+  @media(max-width: 640px) {
+    .container {
+      padding: 48px 30px;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+    .btn-main {
+      font-size: 1.25rem;
+      padding: 18px 0;
+    }
+  }
+</style>
+
+</head>
+<body>
+<div class="container">
+  <h2>Religious Function Registration</h2>
+
+  <form id="regform">
+    <div class="form-group">
+      <label for="festival">Festival Name</label>
+      <select id="festival" name="festival" required>
+        <option value="" disabled selected>Select Festival</option>
+        <option value="diwali">Diwali</option>
+        <option value="eid">Eid</option>
+        <option value="christmas">Christmas</option>
+        <option value="navratri">Navratri</option>
+        <option value="onam">Onam</option>
+        <option value="ganesh_chaturthi">Ganesh Chaturthi</option>
+        <option value="others">Others</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="schoolname">School Name</label>
+      <input type="text" id="schoolname" name="schoolname" required />
+    </div>
+    <div class="form-group">
+      <label for="coordinator">Coordinator Name</label>
+      <input type="text" id="coordinator" name="coordinator" required />
+    </div>
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required />
+    </div>
+    <div class="form-group">
+      <label for="phone">Contact Number</label>
+      <input type="tel" id="phone" name="phone" required />
+    </div>
+    <div class="form-group">
+      <label for="address">Address</label>
+      <input type="text" id="schooladdress" name="schooladdress" required />
+    </div>
+    <div class="form-group">
+            <label for="date;">Date of event</label>
+            <input type="date" style="font-size: 20px;" id="date" required />
+        </div>
+    <div class="form-group">
+      <label for="altphone">Alternate Number</label>
+      <input type="tel" id="altphone" name="altphone" />
+    </div>
+    <div class="form-group">
+      <label for="diet">Dietary Restrictions</label>
+      <select id="diet" name="diet" multiple>
+        <option value="none">None</option>
+        <option value="vegetarian">Vegetarian</option>
+        <option value="vegan">Vegan</option>
+        <option value="halal">Halal</option>
+        <option value="glutenfree">Gluten-Free</option>
+      </select>
+    </div>
+    
+    <div class="form-group summary">
+      <strong>Our Organization Charges a Flat Fee:</strong><br />
+      <span style="font-size: 2rem; color: #6f46a6;">₹40,000</span><br/>
+    </div>
+    
+    <button type="submit" class="btn-main">Proceed to Payment</button>
+  </form>
+
+  <div id="summarySection" class="summary">
+    <div><strong>Flat Event Management Cost:</strong> ₹ 40,000</div>
+    <div><strong>Advance Payment (50%):</strong> ₹ 20,000</div>
+    <div><strong>Balance (After Event):</strong> ₹ 20,000</div>
+    <button class="btn-main" id="payBtn">Proceed to Advance Payment</button>
+  </div>
+
+  <div id="scannerSection" class="qr-section">
+    <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=your-org@upi&am=20000" alt="Scan to Pay QR Code" />
+    <div>Scan this QR code to pay the advance amount of ₹20,000</div>
+    <button class="btn-main" id="confirmPayBtn">I've Paid the Advance</button>
+  </div>
+
+  <div id="confirmationSection" class="confirmation-msg">
+    Registration and advance payment successful! 🎉<br/>
+    Details and team leader number will be sent to your registered email and phone number shortly.
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('regform');
+const summaryDiv = document.getElementById('summarySection');
+const scannerDiv = document.getElementById('scannerSection');
+const confirmDiv = document.getElementById('confirmation');
+
+// Function to save new booking data for admin dashboard tracking in localStorage
+function saveNewBookingForAdmin(booking) {
+  try {
+    let allNewBookings = JSON.parse(localStorage.getItem('newBookingsForAdmin') || '[]');
+    allNewBookings.push(booking);
+    localStorage.setItem('newBookingsForAdmin', JSON.stringify(allNewBookings));
+  } catch (e) {
+    console.error('Error saving admin booking:', e);
+  }
+}
+
+form.onsubmit = function(e) {
+  e.preventDefault();
+  form.style.display='none';
+
+  // Show summary
+  summaryDiv.innerHTML= `
+    <div><strong>Flat Event Cost:</strong> ₹40,000</div>
+    <div><strong>Advance (50%):</strong> ₹20,000</div>
+    <div><strong>Remaining Balance:</strong> ₹20,000</div>
+    <button class="btn-main" id="payBtn">Proceed to Pay</button>
+  `;
+  summaryDiv.style.display='block';
+
+  document.getElementById('payBtn').onclick = function() {
+    summaryDiv.style.display='none';
+
+    // Show QR code payment
+    scannerDiv.innerHTML= `
+      <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=195x195&data=upi://pay?pa=your-org@upi&am=15000" alt="Scan QR to Pay" />
+      <div>Scan this QR to pay ₹15,000 in advance</div>
+      <button class="btn-main" id="confirmBtn">I've Paid</button>
+    `;
+    scannerDiv.style.display='block';
+
+    document.getElementById('confirmBtn').onclick = function() {
+      scannerDiv.style.display='none';
+
+      // Create booking object from form inputs
+      const booking = {
+        collegeName: document.getElementById('schoolname').value.trim(),
+        coordinatorName: document.getElementById('coordinator').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        altPhone: document.getElementById('altphone').value.trim(),
+        address: document.getElementById('schooladdress').value.trim(),
+        date: document.getElementById('date').value,
+        diet: Array.from(document.getElementById('diet').selectedOptions).map(o => o.value).join(", "),
+        flatFee: 30000,
+        paidAmount: 15000,
+        bookingDate: new Date().toISOString()
+      };
+
+      // Save booking info to localStorage for admin dashboard
+      saveNewBookingForAdmin(booking);
+
+      // Show confirmation message
+      confirmDiv.innerHTML= `
+        <div class="confirmation">Registration and advance payment successful! 🎉<br />
+  Details and team leader number will be sent to your registered email and phone number shortly.</div>
+      `;
+      confirmDiv.style.display='block';
+
+      // ✅ Redirect after 4 seconds
+      setTimeout(() => {
+        window.location.href = "/user-home";
+      }, 7000);
+    }
+  }
+} 
+</script>
+</body>
+</html>

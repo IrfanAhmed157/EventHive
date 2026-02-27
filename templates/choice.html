@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose Login Portal - EventHive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <style>
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+      /* Updated Background (KEEPING YOUR STYLE) */
+      background: url("{{ url_for('static', filename='images/2.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .frame {
+      background: rgba(255, 251, 238, 0.96);
+      box-shadow: 0 8px 30px rgba(186, 164, 98, 0.17);
+      border-radius: 24px;
+      padding: 50px 60px;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #074f57;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #227479;
+      font-size: 1.15rem;
+      margin-bottom: 38px;
+      line-height: 1.5;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 26px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    button {
+      background: #319da0;
+      border: none;
+      border-radius: 40px;
+      color: white;
+      font-size: 1.13rem;
+      font-weight: 700;
+      padding: 16px 48px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(49, 157, 160, 0.44);
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #227479;
+      box-shadow: 0 8px 28px rgba(34, 116, 121, 0.55);
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="frame">
+    <h1>Choose Login Portal</h1>
+    <p>Select your role to continue.</p>
+
+    <div class="btn-group">
+      <button onclick="location.href='/user-choose'">User</button>
+      <button onclick="location.href='/admin_login'">Admin</button>
+    </div>
+  </div>
+</body>
+</html>

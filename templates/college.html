@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose a College Event</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='images/9.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      background-size: cover;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #0e262c;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 44px auto;
+      padding: 32px 26px 46px 26px;
+      border-radius: 44px;
+      background: rgba(30, 29, 34, 0.97);
+      border: 2.5px solid #c4ab59;
+      box-shadow: 0 10px 44px #c4ab5955;
+      color: #ecd47c;  
+    }
+    .title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #ecd47c;
+      text-shadow: 0 3px 18px #c4ab5922;
+      letter-spacing: 1.4px;
+    }
+    .event-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 18px;
+    }
+    .event-card {
+      background: #222225;
+      color: #ecd47c;
+      border: 2.5px solid #c4ab59;
+      box-shadow: 0 8px 36px #c4ab591a;
+      min-width: 190px;
+      padding: 32px 22px;
+      text-align: center;
+      font-size: 1.23rem;
+      font-weight: 700;
+      color: #c4ab59;
+      cursor: pointer;
+      transition: background .15s, box-shadow .12s, color .11s, border-color .13s;
+    }
+    .event-card:hover,
+    .event-card.selected {
+      background: #282824;
+      color: #fffbe7;
+      border-color: #ecd47c;
+      box-shadow: 0 14px 42px #c4ab5950;
+    }
+    .back-btn {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    background:  rgba(30, 29, 34, 0.97);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #4b2c7399;
+    transition: background 0.2s ease;
+  }
+  .back-btn:hover {
+    background:  rgba(30, 29, 34, 0.97);
+  }
+  </style>
+</head>
+<body>
+    <button class="back-btn" onclick="location.href='/organize'">← Back</button>
+
+  <div class="container">
+    <div class="title">Choose a College Event to Organize</div>
+    <div class="event-list" id="eventList"></div>
+  </div>
+
+  <script>
+    const thisCategory = 'college';
+
+    // Default College Events (same as admin default)
+    const defaultEvents = [
+      { title: "Hackathon", link: "/hackathon-clg" },
+      { title: "Cultural Festival", link: "/cultural-clg" },
+      { title: "Talent Show", link: "/talent-clg" },
+      { title: "Film Festival",link: "/film-clg" },
+      { title: "Religious Celebration", link: "/religous-clg" },
+      { title: "Yoga Day", link: "/yoga-clg" },
+      { title: "Sports Day", link: "/sports-clg" },
+      { title: "Talents Day" },
+      { title: "Art Exhibition" }
+    ];
+
+    // Load admin event data from localStorage
+    function loadAdminData() {
+      const eventCards = JSON.parse(localStorage.getItem('eventCards') || '[]');
+      const deletedDefaults = JSON.parse(localStorage.getItem('deletedDefaults') || '{}');
+      return { eventCards, deletedDefaults };
+    }
+
+    // Combine defaults + custom events - deleted ones
+    function getCollegeEvents() {
+      const { eventCards, deletedDefaults } = loadAdminData();
+      const deleted = (deletedDefaults['college'] || []);
+      const customs = eventCards.filter(e => e.category === 'college');
+      const filteredDefaults = defaultEvents.filter(e => !deleted.includes(e.title));
+      return [...filteredDefaults, ...customs];
+    }
+
+    // Render college events dynamically
+    function renderEvents() {
+      const wrap = document.querySelector('.event-list');
+      wrap.innerHTML = '';
+      const events = getCollegeEvents();
+      if (events.length === 0) {
+        wrap.innerHTML = '<div style="color:#fff; font-weight:600;">No events available for college.</div>';
+        return;
+      }
+      events.forEach(e => {
+  // If admin or defaultEvents specify a direct route (like /alumni-school), use it
+  const link = e.link && e.link.trim()
+    ? e.link
+    : (e.title.toLowerCase().replace(/\s+/g, '_') + '_school.html');
+
+  wrap.innerHTML += `
+    <div class="event-card" onclick="window.location.href='${link}'">
+      ${e.title}
+    </div>
+  `;
+});
+    }
+
+    renderEvents();
+
+    // Auto-update when admin modifies events
+    window.addEventListener('storage', (e) => {
+      if (['eventCards', 'deletedDefaults'].includes(e.key)) {
+        renderEvents();
+      }
+    });
+  </script>
+</body>
+</html>

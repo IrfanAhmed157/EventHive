@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard | EventHive</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url("{{ url_for('static', filename='images/db.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 30px;
+      color: #f5f7ff;
+    }
+
+    .dashboard {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 36px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #7883fb, #5a61f6);
+      border-radius: 16px;
+      padding: 40px 30px;
+      box-shadow: 0 15px 30px rgba(58, 64, 109, 0.3);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(58, 64, 109, 0.5);
+    }
+
+    .card-icon {
+      font-size: 64px;
+      color: #d0d8ff;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 1rem;
+      opacity: 0.87;
+    }
+
+    .logout {
+      position: fixed;
+      top: 22px;
+      right: 22px;
+      background: #4c3f8a;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      border: none;
+      font-weight: 600;
+    }
+
+    .logout:hover {
+      background: #3a2f70;
+    }
+  </style>
+</head>
+
+<body>
+
+  <form action="/logout-admin" method="get">
+    <button class="logout">Logout</button>
+  </form>
+
+  <div class="dashboard">
+    <div class="card" onclick="location.href='/admin-dashboard'">
+      <div class="card-icon">&#128202;</div>
+      <div class="card-title">Dashboard</div>
+      <div class="card-desc">Overview of site statistics and key metrics.</div>
+    </div>
+
+    <div class="card" onclick="location.href='/admin-event-management'">
+      <div class="card-icon">&#128197;</div>
+      <div class="card-title">Event Management</div>
+      <div class="card-desc">Add, edit, and manage events and schedules.</div>
+    </div>
+
+    <div class="card" onclick="location.href='/admin-participation'">
+      <div class="card-icon">&#128221;</div>
+      <div class="card-title">Participation Management</div>
+      <div class="card-desc">View and manage all participant details.</div>
+    </div>
+
+    <div class="card" onclick="location.href='/admin-team'">
+      <div class="card-icon">&#128101;</div>
+      <div class="card-title">My Team</div>
+      <div class="card-desc">View and manage team details.</div>
+    </div>
+
+    <div class="card" onclick="location.href='/admin-feedback'">
+      <div class="card-icon">&#128172;</div>
+      <div class="card-title">Reviews & Feedback</div>
+      <div class="card-desc">Read and respond to reviews.</div>
+    </div>
+
+    
+  </div>
+
+</body>
+
+</html>

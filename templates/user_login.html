@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Login - EventHive</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #fdf3e7, #f7e0c1);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      padding: 40px;
+      width: 340px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 10px;
+      color: #a66b00;
+      font-size: 28px;
+    }
+    p {
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+    label {
+      text-align: left;
+      display: block;
+      color: #333;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      outline: none;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    input:focus {
+      border-color: #a66b00;
+      box-shadow: 0 0 5px #f1c27d;
+    }
+    button {
+      background-color: #a66b00;
+      border: none;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      width: 100%;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #d88d1f;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome Back!</h2>
+    <p>Enter your login credentials to continue.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/user-login">
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="you@example.com" required />
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required minlength="6" />
+
+      <button onclick="location.href='/user-home'">Login</button>
+    </form>
+    localStorage.setItem("currentUserEmail", userEmail);
+
+  </div>
+</body>
+</html>

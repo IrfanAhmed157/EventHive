@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose an Office Event</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      background: url("{{ url_for('static', filename='images/13.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      padding: 0;
+      background-size: cover;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #28404d;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 44px auto;
+      padding: 44px 38px 54px 38px;
+      border-radius: 40px;
+      background: rgba(248, 252, 255, 0.98);
+      box-shadow: 0 14px 70px 0 rgba(70, 104, 183, 0.11);
+      text-align: center;
+    }
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 36px;
+      color: #156fa1;
+      text-shadow: 0 2px 14px #5efcfc72, 0 2px 8px #ffea7e50;
+      letter-spacing: 1.6px;
+    }
+
+    .event-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 34px;
+      margin-bottom: 24px;
+    }
+
+    .event-card {
+      background: #e6f2ff;
+      border: 2.5px solid #7ad1ef;
+      border-radius: 22px;
+      box-shadow: 0 9px 40px #66cffe25;
+      min-width: 200px;
+      padding: 38px 26px;
+      font-size: 1.21rem;
+      font-weight: 700;
+      color: #20425b;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.21s, border-color 0.22s, color 0.16s;
+      user-select: none;
+      text-align: center;
+    }
+
+    .event-card:hover,
+    .event-card.selected {
+      background: #b3e5fc;
+      border-color: #50c2ff;
+      box-shadow: 0 16px 44px #8eeffe6c;
+      color: #106296;
+    }
+    .back-btn {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    background: rgba(48, 37, 25, 0.93);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #4b2c7399;
+    transition: background 0.2s ease;
+  }
+  .back-btn:hover {
+    background:  rgba(48, 37, 25, 0.93);
+  }
+  </style>
+</head>
+<body>
+    <button class="back-btn" onclick="location.href='/organize'">← Back</button>
+
+  <div class="container">
+    <div class="title">Choose an Office Event to Organize</div>
+    <div class="event-list" id="eventList"></div>
+  </div>
+
+  <script>
+    const thisCategory = 'office';
+
+    // Default Office Events
+    const defaultEvents = [
+  { title: "Annual Party", link: "/annual-office" },
+  { title: "Office Awards", link: "/awards-office" },
+  { title: "Farewell Party", link: "/farewell-office" },
+  { title: "Company Celebrations", link: "/company-office" },
+  { title: "Launched Events", link: "/launch-office" },
+  { title: "Themed Party", link: "/theme-office" }
+];
+
+
+    // Load Admin Data
+    function loadAdminData() {
+      const eventCards = JSON.parse(localStorage.getItem('eventCards') || '[]');
+      const deletedDefaults = JSON.parse(localStorage.getItem('deletedDefaults') || '{}');
+      return { eventCards, deletedDefaults };
+    }
+
+    // Merge Defaults + Admin Changes
+    function getOfficeEvents() {
+      const { eventCards, deletedDefaults } = loadAdminData();
+      const deleted = (deletedDefaults['office'] || []);
+      const customs = eventCards.filter(e => e.category === 'office');
+      const filteredDefaults = defaultEvents.filter(e => !deleted.includes(e.title));
+      return [...filteredDefaults, ...customs];
+    }
+
+    // Render
+    function renderEvents() {
+      const wrap = document.getElementById('eventList');
+      wrap.innerHTML = '';
+      const events = getOfficeEvents();
+      if (events.length === 0) {
+        wrap.innerHTML = '<div style="color:#fff; font-weight:600;">No office events available.</div>';
+        return;
+      }
+      events.forEach(e => {
+  // If admin or defaultEvents specify a direct route (like /alumni-school), use it
+  const link = e.link && e.link.trim()
+    ? e.link
+    : (e.title.toLowerCase().replace(/\s+/g, '_') + '_school.html');
+
+  wrap.innerHTML += `
+    <div class="event-card" onclick="window.location.href='${link}'">
+      ${e.title}
+    </div>
+  `;
+});
+    }
+
+    renderEvents();
+
+    // Sync with admin updates
+    window.addEventListener('storage', (e) => {
+      if (['eventCards', 'deletedDefaults'].includes(e.key)) {
+        renderEvents();
+      }
+    });
+  </script>
+</body>
+</html>

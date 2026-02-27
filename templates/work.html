@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Work Highlights | EventHive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;500&display=swap" rel="stylesheet">
+  <style>
+    /* --- no design change --- */
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Montserrat', Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+      background: url("{{ url_for('static', filename='images/19.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      background-size: cover;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+      color: #392055;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1240px; margin: 62px auto 55px auto;
+      background: rgba(254, 241, 227, 0.96);
+      border-radius: 44px;
+      box-shadow: 0 16px 52px 0 rgba(175,89,148,0.11), 0 2px 8px #fbb36e33;
+      padding: 48px 22px 62px 22px;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      position: relative; z-index: 2;
+    }
+    .hero-title {
+      font-size: 2.44rem;
+      font-weight: 900;
+      color: #a0306d;
+      text-shadow: 0 2px 8px #d1afe255;
+      letter-spacing:2.2px;
+      margin-bottom: 13px;
+    }
+    .subtitle {
+      font-size: 1.29rem;
+      color: #c9861d;
+      text-shadow: 0 1.5px 8px #ffccc940;
+      margin-bottom: 39px;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 32px 32px;
+      margin: 0 auto 8px auto;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: #fff6f0;
+      box-shadow: 0 6px 20px #fbcda133, 0 1.5px 6px #c47abe13;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: box-shadow 0.21s, transform 0.19s;
+    }
+    .gallery-item:hover,
+    .gallery-item:focus-within {
+      box-shadow: 0 16px 48px #fbb36ea6, 0 10px 40px #ffcae341;
+      transform: scale(1.022) translateY(-8px) rotate(-0.7deg);
+      z-index:2;
+    }
+    .gallery-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 23px;
+      transition: filter 0.18s, transform 0.19s;
+      filter: brightness(0.94) contrast(1.08) saturate(1.13);
+    }
+    .gallery-item:hover .gallery-img {
+      filter: brightness(1.07) contrast(1.16) saturate(1.26) blur(0.5px);
+      transform: scale(1.025) rotate(0.3deg);
+    }
+    .caption {
+      position: absolute;
+      left: 0; bottom: 0; right: 0;
+      min-height: 38px;
+      padding: 14px 16px 12px 17px;
+      background: linear-gradient(0deg, rgba(125,80,215,0.88) 0%,rgba(85,37,83,0.53) 60%,rgba(187,128,187,0.16) 95%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.10rem;
+      opacity: 0;
+      pointer-events: none;
+      border-radius:0 0 23px 23px;
+      text-align: left;
+      box-shadow: 0 7px 22px #ae9ae2b0;
+      transition: opacity 0.23s;
+    }
+    .gallery-item:hover .caption {
+      opacity: 1;
+    }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      z-index: 11;
+      left: 0; top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(50,36,63,0.59);
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(2.5px);
+    }
+    .modal-bg.active { display: flex; }
+    .modal-content {
+      background: #fffbe8;
+      box-shadow: 0 12px 50px #e8ba6a60;
+      max-width: 96vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      animation: pop 0.39s cubic-bezier(.17,.89,.73,1.24);
+    }
+    .modal-img {
+      max-width: 750px;
+      width: 87vw;
+      height: auto;
+      max-height: 79vh;
+      border-radius: 23px 23px 16px 16px;
+      box-shadow: 0 5px 22px #b49fed87;
+      object-fit: contain;
+      margin-bottom: 0;
+    }
+    .modal-caption {
+      font-size: 1.15rem;
+      font-weight: 600;
+      padding: 13px 18px 16px;
+      background: linear-gradient(90deg,#ffe1af 0%,#fedac2 100%);
+      border-radius: 0 0 25px 25px;
+      letter-spacing:0.5px;
+      width:100%;
+      color: #8d254b;
+    }
+    .close-btn {
+      position:absolute; top:10px; right:20px;
+      font-size:1.9em;
+      color: #d39967;
+      background:none;
+      border:none;
+      cursor:pointer;
+      z-index:5;
+      opacity:0.82;
+      transition:opacity 0.13s;
+    }
+    .close-btn:hover { opacity:1; }
+    @keyframes pop {
+      0% { transform: scale(0.81);}
+      75%{transform: scale(1.06);}
+      100%{transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero-title">Our Work Highlights</div>
+    <div class="subtitle">See the magic we've created for our clients &mdash; explore real moments from our favorite events!</div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+    <div class="modal-content" id="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">&times;</button>
+      <img class="modal-img" id="modal-img" src="" alt="" />
+      <div class="modal-caption" id="modal-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Default gallery (static images)
+    const defaultGallery = [
+      { src: "{{ url_for('static', filename='images/a.jpg') }}", caption: "Elegant wedding stage decor" },
+      { src: "{{ url_for('static', filename='images/b.jpg') }}", caption: "Grand corporate event setup" },
+      { src: "{{ url_for('static', filename='images/c.jpg') }}", caption: "Outdoor lights & sound" },
+      { src: "{{ url_for('static', filename='images/d.jpg') }}", caption: "Musical night concert" },
+      { src: "{{ url_for('static', filename='images/e.jpg') }}", caption: "Pastel floral baby shower" },
+      { src: "{{ url_for('static', filename='images/f.jpg') }}", caption: "Reception hall centerpiece" },
+      { src: "{{ url_for('static', filename='images/g.jpg') }}", caption: "Vibrant exhibition set" },
+      { src: "{{ url_for('static', filename='images/h.jpg') }}", caption: "Diwali lights open ground" },
+      { src: "{{ url_for('static', filename='images/i.jpg') }}", caption: "Unique themed party" },
+      { src: "{{ url_for('static', filename='images/j.jpg') }}", caption: "Asian lantern festival setup" },
+      { src: "{{ url_for('static', filename='images/k.jpg') }}", caption: "Winter resort event" },
+      { src: "{{ url_for('static', filename='images/l.jpg') }}", caption: "Premium banquet spread" },
+      { src: "{{ url_for('static', filename='images/m.jpg') }}", caption: "Artist performance showcase" },
+      { src: "{{ url_for('static', filename='images/n.jpg') }}", caption: "Society festive floral decor" },
+      { src: "{{ url_for('static', filename='images/o.jpg') }}", caption: "Luxury indoor award setup" }
+    ];
+
+    // Get admin-added or deleted items from localStorage
+    function getAdminGallery() {
+      return JSON.parse(localStorage.getItem('eventHiveGalleryAdd') || '[]');
+    }
+    function getAdminDeletes() {
+      return JSON.parse(localStorage.getItem('eventHiveGalleryDelete') || '[]');
+    }
+
+    // Merge default + admin edits
+    function getAllGallery() {
+      const deletes = new Set(getAdminDeletes().map(d => d.toLowerCase()));
+      const adminAdd = getAdminGallery();
+      const merged = [];
+
+      defaultGallery.forEach(item => {
+        if (!deletes.has(item.caption.toLowerCase())) merged.push(item);
+      });
+
+      adminAdd.forEach(item => {
+        if (!merged.some(i => i.caption.toLowerCase() === item.caption.toLowerCase())) {
+          merged.push(item);
+        }
+      });
+      return merged;
+    }
+
+    const grid = document.getElementById('galleryGrid');
+
+    function renderGallery() {
+      grid.innerHTML = '';
+      const all = getAllGallery();
+      all.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        div.tabIndex = 0;
+        div.onclick = () => openModal(item);
+        div.innerHTML = `
+          <img class="gallery-img" src="${item.src}" alt="${item.caption}">
+          <div class="caption">${item.caption}</div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById('modal-img').src = item.src;
+      document.getElementById('modal-caption').innerText = item.caption;
+      document.getElementById('modal-bg').classList.add('active');
+    }
+
+    function closeModal(e) {
+      if (e.target.classList.contains('modal-bg') || e.target.classList.contains('close-btn')) {
+        document.getElementById('modal-bg').classList.remove('active');
+      }
+    }
+
+    // Refresh if admin changes gallery
+    window.addEventListener('storage', e => {
+      if (e.key === 'eventHiveGalleryAdd' || e.key === 'eventHiveGalleryDelete') renderGallery();
+    });
+
+    renderGallery();
+  </script>
+</body>
+</html>

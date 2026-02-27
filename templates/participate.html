@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Field Event Participation</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      color: white;
+      padding: 40px 20px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(23, 29, 63, 0.85);
+      border-radius: 20px;
+      padding: 30px 40px;
+      box-shadow: 0 20px 42px rgba(35, 39, 85, 0.7);
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2.6rem;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .event-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .event-card {
+      background: linear-gradient(145deg, #5b5ad6, #4b6cb7);
+      padding: 24px 18px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(59, 72, 175, 0.8);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+      color: white;
+      outline-offset: 3px;
+    }
+
+    .event-card.selected {
+      border: 3px solid #cfd7ff;
+      box-shadow: 0 20px 48px rgba(68, 81, 200, 1);
+      transform: translateY(-7px);
+    }
+
+    .event-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .event-details {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .event-cost {
+      font-weight: 700;
+      font-size: 1.33rem;
+      color: #ccd6ff;
+      margin-bottom: 12px;
+    }
+
+    section {
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 1.15rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    button {
+      background: #6574fc;
+      color: white;
+      padding: 14px 0;
+      border-radius: 30px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      transition: background-color 0.3s ease;
+      user-select: none;
+      box-shadow: 0 8px 30px #6574fc9e;
+    }
+
+    .btn-back {
+      width: auto;
+      padding: 10px 20px;
+      background: #4e4ed4dd;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px #4e4eddbb;
+    }
+
+    #qrScanner {
+      width: 320px;
+      margin: 30px auto 40px auto;
+      box-shadow: 0 0 80px #889ce9cc;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .confirmation-message {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #dbeafe;
+    }
+
+    .confirmation-message p {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #a5b4ff;
+    }
+
+    @media (max-width: 720px) {
+      .event-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Participate in Open Field Events in Bangalore</h1>
+
+    <!-- EVENTS -->
+    <section id="eventsPage" class="active">
+      <div class="event-list" id="eventList"></div>
+    </section>
+
+    <!-- USER FORM -->
+    <section id="userInputPage">
+      <button class="btn-back" id="backToEventsFromForm">← Back to Events</button>
+      <form id="userForm" novalidate>
+        <h2 id="selectedEventName"></h2>
+        <label>Name</label>
+        <input type="text" id="participantName" required placeholder="Full Name" />
+        <label>Age (18+ only)</label>
+        <input type="number" id="participantAge" min="18" required />
+        <label>Mobile Number</label>
+        <input type="text" id="participantNumber" pattern="\\d{10}" required />
+        <label>Email</label>
+        <input type="email" id="participantEmail" required />
+        <button type="submit" id="proceedPaymentBtn" disabled>Proceed to Payment</button>
+      </form>
+    </section>
+
+    <!-- PAYMENT -->
+    <section id="paymentPage">
+      <button class="btn-back" id="backToFormFromPayment">← Back to Details</button>
+      <h2>Scan QR Code to Pay</h2>
+      <div style="text-align:center;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=upi://pay?pa=eventhive@okicici&pn=EventHive"
+             alt="Payment QR"
+             style="width:240px;height:240px;display:block;margin:25px auto;border-radius:20px;border:4px solid #a5b4ff;box-shadow:0 0 24px #a5b4ffa0;">
+      </div>
+      <button id="confirmPaymentBtn">I have completed the payment</button>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section id="confirmationPage">
+      <div class="confirmation-message">
+        <h2>Booking Confirmed!</h2>
+        <p>Your participation pass will be sent to your mobile number shortly.</p>
+        <button id="backToHomeBtn">Back to Home</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // --- Load events synced with Admin Panel ---
+    function getAdminDeletes() {
+      return JSON.parse(localStorage.getItem('openFieldAdminDeletes') || '[]');
+    }
+    function getAdminEvents() {
+      return JSON.parse(localStorage.getItem('openFieldEvents') || '[]');
+    }
+    const defaultOpenFieldEvents = [
+      { name: "Bangalore Open Air Fest", address: "Maddur Cricket Ground", date: "2025-11-15", cost: 2500, joined: 94 },
+      { name: "Bangalore Marathon 2025", address: "Kanteerava Stadium", date: "2025-12-01", cost: 3000, joined: 92 },
+      { name: "Music in Garden", address: "Cubbon Park", date: "2025-11-25", cost: 1800, joined: 22 },
+      { name: "Food Truck Fiesta", address: "Jayanagar Courtyard", date: "2025-11-20", cost: 1500, joined: 8 },
+      { name: "Yoga Festival", address: "Lalbagh Garden", date: "2025-12-05", cost: 1200, joined: 35 },
+      { name: "Evening Cultural Fest", address: "Eagleton Golf Course", date: "2025-11-30", cost: 2800, joined: 57 }
+    ];
+    function getAllEvents() {
+      const deletes = getAdminDeletes().map(d => d.toLowerCase());
+      const customs = getAdminEvents();
+      const merged = defaultOpenFieldEvents.filter(e => !deletes.includes(e.name.toLowerCase()));
+      customs.forEach(ev => {
+        if (!merged.some(e => e.name.toLowerCase() === ev.name.toLowerCase())) merged.push(ev);
+      });
+      return merged;
+    }
+
+    const eventListEl = document.getElementById('eventList');
+    let selectedEvent = null;
+
+    function renderEvents() {
+      eventListEl.innerHTML = '';
+      const events = getAllEvents();
+      if (events.length === 0) {
+        eventListEl.innerHTML = '<p>No open field events currently available.</p>';
+        return;
+      }
+      events.forEach(event => {
+        const card = document.createElement('div');
+        card.className = 'event-card';
+        card.innerHTML = `
+          <div class="event-name">${event.name}</div>
+          <div class="event-details">Address: ${event.address}</div>
+          <div class="event-details">Date: ${event.date}</div>
+          <div class="event-cost">Fee: ₹${event.cost}</div>
+          <div class="event-details">Joined: ${event.joined}</div>`;
+        card.onclick = () => selectEvent(event, card);
+        eventListEl.appendChild(card);
+      });
+    }
+
+    function selectEvent(event, card) {
+      selectedEvent = event;
+      [...eventListEl.children].forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      showPage(userInputPage);
+      document.getElementById('selectedEventName').textContent = `Sign up for: ${event.name}`;
+      userForm.reset();
+      proceedPaymentBtn.disabled = true;
+    }
+
+    function showPage(page) {
+      [eventsPage, userInputPage, paymentPage, confirmationPage].forEach(p => p.classList.remove('active'));
+      page.classList.add('active');
+    }
+
+    userForm.addEventListener('input', () => {
+      const name = participantName.value.trim();
+      const age = +participantAge.value;
+      const number = participantNumber.value.trim();
+      const email = participantEmail.value.trim();
+      proceedPaymentBtn.disabled = !(name && age >= 18 && /^\d{10}$/.test(number) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
+    });
+
+    userForm.addEventListener('submit', e => {
+      e.preventDefault();
+      showPage(paymentPage);
+    });
+
+    confirmPaymentBtn.onclick = () => {
+      // Save participant info for admin
+      const participants = JSON.parse(localStorage.getItem('openFieldParticipants') || '[]');
+      participants.push({
+        event: selectedEvent.name,
+        name: participantName.value,
+        age: participantAge.value,
+        number: participantNumber.value,
+        email: participantEmail.value,
+        time: new Date().toLocaleString()
+      });
+      localStorage.setItem('openFieldParticipants', JSON.stringify(participants));
+
+      // Update joined count
+      const adminEvents = getAdminEvents();
+      adminEvents.forEach(ev => {
+        if (ev.name === selectedEvent.name) ev.joined = (ev.joined || 0) + 1;
+      });
+      localStorage.setItem('openFieldEvents', JSON.stringify(adminEvents));
+
+      showPage(confirmationPage);
+    };
+
+    backToEventsFromForm.onclick = () => showPage(eventsPage);
+    backToFormFromPayment.onclick = () => showPage(userInputPage);
+    backToHomeBtn.onclick = () => window.location.href = "/user_home";
+
+    renderEvents();
+
+    // Auto refresh if admin changes events
+    window.addEventListener('storage', e => {
+      if (['openFieldEvents', 'openFieldAdminDeletes'].includes(e.key)) renderEvents();
+    });
+  </script>
+</body>
+</html>

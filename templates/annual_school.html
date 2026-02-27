@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Annual Day - Registration & Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css?family=Montserrat:700,500,400&display=swap" rel="stylesheet" />
+<style>
+  /* Animated Gradient Background */
+  @keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+  }
+  body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(270deg, #f3a683, #f7d794, #778beb, #e77f67);
+    background-size: 800% 800%;
+    animation: gradientBG 20s ease infinite;
+    color: #222837;
+  }
+  .container {
+    background: #ffffffdd;
+    border-radius: 30px;
+    padding: 50px 60px;
+    max-width: 540px;
+    width: 95%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    text-align: center;
+  }
+  h2 {
+    font-weight: 600;
+    font-size: 2.6rem;
+    margin-bottom: 35px;
+    color: #222837;
+    text-shadow: 1px 1px 4px #fadecb88;
+  }
+  .form-group {
+    margin-bottom: 25px;
+    text-align: left;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.14rem;
+    color: #2a2e42;
+  }
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 1.1rem;
+    border: 2px solid #fad5b4;
+    border-radius: 20px;
+    background-color: #fef7f2;
+    color: #2a2e42;
+    box-shadow: inset 0 3px 10px #f3cda3;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  input[type="number"] {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 1.1rem;
+    border: 2px solid #fad5b4;
+    border-radius: 20px;
+    background-color: #fef7f2;
+    color: #2a2e42;
+    box-shadow: inset 0 3px 10px #f3cda3;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, input[type="number"]:focus, select:focus{
+    border-color: #fa7e61;
+    box-shadow: 0 0 14px #fa7e6188;
+    outline: none;
+    background-color: #fff5ef;
+  }
+  select[multiple] {
+    height: 90px;
+  }
+  .btn-main {
+    width: 100%;
+    background: linear-gradient(90deg, #fa7e61, #f19066 90%);
+    color: #fff;
+    padding: 18px 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px #f1623faa;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 15px;
+  }
+  .btn-main:hover {
+    background: #f1623f;
+    box-shadow: 0 10px 38px #cb4a2faa;
+  }
+  .summary {
+    text-align: left;
+    background: #fff0e9;
+    padding: 34px 38px;
+    border-radius: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 0 30px #fbb27f88;
+    font-size: 1.3rem;
+    line-height: 1.9;
+    color: #874421;
+    font-weight: 600;
+  }
+  .summary div {
+    margin-bottom: 20px;
+  }
+  .qr-section {
+    margin: 25px auto 45px;
+    background: #facc82;
+    border-radius: 28px;
+    padding: 36px 35px;
+    max-width: 230px;
+    box-shadow: 0 0 35px #f68c48cc;
+    text-align: center;
+  }
+  img.qr {
+    width: 195px;
+    height: 195px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    border: 3px solid #f67a2a;
+  }
+  .confirmation-msg {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #d75b27;
+    text-shadow: 0 0 18px #d75b27cc;
+    margin-top: 40px;
+  }
+  #summarySection, #scannerSection, #confirmationSection{
+    display:none;
+  }
+  @media(max-width: 640px) {
+    .container {
+      padding: 40px 25px;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 28px;
+    }
+    .btn-main {
+      font-size: 1.1rem;
+      padding: 16px 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Annual Day Registration</h2>
+
+    <!-- Registration Form -->
+    <form id="regform">
+        <div class="form-group">
+            <label for="schoolname">School Name</label>
+            <input type="text" id="schoolname" name="schoolname" required />
+        </div>
+        <div class="form-group">
+            <label for="coordinator">Coordinator Name</label>
+            <input type="text" id="coordinator" name="coordinator" required />
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+            <label for="phone">Contact Number</label>
+            <input type="tel" id="phone" name="phone" required />
+        </div>
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="schooladdress" name="schooladdress" required />
+        </div>
+        <div class="form-group">
+            <label for="date;">Date of event</label>
+            <input type="date" style="font-size: 20px;" id="date" required />
+        </div>
+        <div class="form-group">
+            <label for="altphone">Alternate Number</label>
+            <input type="tel" id="altphone" name="altphone" />
+        </div>
+        <div class="form-group">
+            <label for="diet">Dietary Restrictions</label>
+            <select id="diet" name="diet" multiple>
+                <option value="none">None</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="halal">Halal</option>
+                <option value="glutenfree">Gluten-Free</option>
+            </select>
+        </div>
+        <div class="form-group summary">
+            <strong>Our Organization Charges a Flat Fee of:</strong><br />
+            <span style="font-size: 2rem; color: #af2e3f;">₹40,000</span><br/>
+        </div>
+        <div class="note-caterer">
+            * Caterer cost differs based on number of people and selected menu.
+        </div>
+        <button type="submit" class="btn-main">Proceed to Payment</button>
+    </form>
+
+    <!-- Summary Section -->
+    <div id="summarySection" class="summary">
+        <div><strong>Flat Event Management Cost:</strong> ₹ 40,000</div>
+        <div><strong>Advance Payment (50%):</strong> ₹ 20,000</div>
+        <div><strong>Balance (After Event):</strong> ₹ 20,000</div>
+        <button class="btn-main" id="payBtn">Proceed to Advance Payment</button>
+    </div>
+
+    <!-- Scanner Section -->
+    <div id="scannerSection" class="qr-section">
+        <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=195x195&data=upi://pay?pa=your-org@upi&am=20000" alt="Scan to Pay QR Code" />
+        <div>Scan this QR code to pay the advance amount of ₹40,000</div>
+        <button class="btn-main" id="confirmPayBtn">I've Paid the Advance</button>
+    </div>
+
+    <!-- Confirmation -->
+    <div id="confirmationSection" class="confirmation-msg">
+        Registration and advance payment successful! 🎉<br />
+        Details and team leader number will be sent to your registered email and phone number shortly.
+    </div>
+</div>
+
+<script>
+  const form = document.getElementById('regform');
+const summaryDiv = document.getElementById('summarySection');
+const scannerDiv = document.getElementById('scannerSection');
+const confirmDiv = document.getElementById('confirmation');
+
+// Function to save new booking data for admin dashboard tracking in localStorage
+function saveNewBookingForAdmin(booking) {
+  try {
+    let allNewBookings = JSON.parse(localStorage.getItem('newBookingsForAdmin') || '[]');
+    allNewBookings.push(booking);
+    localStorage.setItem('newBookingsForAdmin', JSON.stringify(allNewBookings));
+  } catch (e) {
+    console.error('Error saving admin booking:', e);
+  }
+}
+
+form.onsubmit = function(e) {
+  e.preventDefault();
+  form.style.display='none';
+
+  // Show summary
+  summaryDiv.innerHTML= `
+    <div><strong>Flat Event Cost:</strong> ₹40,000</div>
+    <div><strong>Advance (50%):</strong> ₹20,000</div>
+    <div><strong>Remaining Balance:</strong> ₹20,000</div>
+    <button class="btn-main" id="payBtn">Proceed to Pay</button>
+  `;
+  summaryDiv.style.display='block';
+
+  document.getElementById('payBtn').onclick = function() {
+    summaryDiv.style.display='none';
+
+    // Show QR code payment
+    scannerDiv.innerHTML= `
+      <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=195x195&data=upi://pay?pa=your-org@upi&am=15000" alt="Scan QR to Pay" />
+      <div>Scan this QR to pay ₹15,000 in advance</div>
+      <button class="btn-main" id="confirmBtn">I've Paid</button>
+    `;
+    scannerDiv.style.display='block';
+
+    document.getElementById('confirmBtn').onclick = function() {
+      scannerDiv.style.display='none';
+
+      // Create booking object from form inputs
+      const booking = {
+        collegeName: document.getElementById('schoolname').value.trim(),
+        coordinatorName: document.getElementById('coordinator').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        altPhone: document.getElementById('altphone').value.trim(),
+        address: document.getElementById('schooladdress').value.trim(),
+        date: document.getElementById('date').value,
+        diet: Array.from(document.getElementById('diet').selectedOptions).map(o => o.value).join(", "),
+        flatFee: 30000,
+        paidAmount: 15000,
+        bookingDate: new Date().toISOString()
+      };
+
+      // Save booking info to localStorage for admin dashboard
+      saveNewBookingForAdmin(booking);
+
+      // Show confirmation message
+      confirmDiv.innerHTML= `
+        <div class="confirmation">Registration and advance payment successful! 🎉<br />
+  Details and team leader number will be sent to your registered email and phone number shortly.</div>
+      `;
+      confirmDiv.style.display='block';
+
+      // ✅ Redirect after 4 seconds
+      setTimeout(() => {
+        window.location.href = "/user-home";
+      }, 7000);
+    }
+  }
+} 
+</script>
+</body>
+</html>

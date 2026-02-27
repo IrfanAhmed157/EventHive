@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose a House Event</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      background: url("{{ url_for('static', filename='images/11.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      padding: 0;
+      background-size: cover;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      color: #fff;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 800px;
+      margin: 44px auto;
+      padding: 32px 26px 46px 26px;
+      border-radius: 40px;
+      background: rgba(48, 37, 25, 0.93);
+      border: 2.5px solid #d5a24a;
+      box-shadow: 0 12px 48px rgba(213, 162, 74, 0.3);
+      color: #ffe4b5;
+    }
+    .title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+      color: #ffd27f;
+      text-shadow: 0 3px 18px rgba(213, 162, 74, 0.3);
+      letter-spacing: 1.4px;
+    }
+    .event-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 18px;
+    }
+    .event-card {
+      background: #2d2418;
+      color: #f5d69f;
+      border: 2.5px solid #c99b3c;
+      box-shadow: 0 8px 36px rgba(201, 155, 60, 0.2);
+      min-width: 190px;
+      padding: 32px 22px;
+      text-align: center;
+      font-size: 1.23rem;
+      font-weight: 700;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .event-card:hover {
+      background: #3a2f1e;
+      transform: scale(1.05);
+      box-shadow: 0 12px 48px rgba(201, 155, 60, 0.45);
+      color: #fff7e0;
+    }
+    .back-btn {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    background: rgba(48, 37, 25, 0.93);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #4b2c7399;
+    transition: background 0.2s ease;
+  }
+  .back-btn:hover {
+    background:  rgba(48, 37, 25, 0.93);
+  }
+  </style>
+</head>
+<body>
+    <button class="back-btn" onclick="location.href='/organize'">← Back</button>
+
+  <div class="container">
+    <div class="title">Choose a House Event to Organize</div>
+    <div class="event-list" id="eventList"></div>
+  </div>
+
+  <script>
+    const thisCategory = 'house';
+
+    // Default House Events
+    const defaultEvents = [
+      { title: "Cocktail Party", link: "/cocktail-house"},
+      { title: "Housewarming Party", link: "/housewarming-house" },
+      { title: "Themed Party", link: "/themed-house" },
+      { title: "Religious Celebration", link: "/religous-house" },
+      { title: "Birthday Party", link: "/birthday-house" },
+      { title: "Anniversary Party", link: "/anniversary-house" }
+    ];
+
+    // Load admin updates
+    function loadAdminData() {
+      const eventCards = JSON.parse(localStorage.getItem('eventCards') || '[]');
+      const deletedDefaults = JSON.parse(localStorage.getItem('deletedDefaults') || '{}');
+      return { eventCards, deletedDefaults };
+    }
+
+    // Merge admin updates and defaults
+    function getHouseEvents() {
+      const { eventCards, deletedDefaults } = loadAdminData();
+      const deleted = (deletedDefaults['house'] || []);
+      const customs = eventCards.filter(e => e.category === 'house');
+      const filteredDefaults = defaultEvents.filter(e => !deleted.includes(e.title));
+      return [...filteredDefaults, ...customs];
+    }
+
+    // Render the events
+    function renderEvents() {
+      const wrap = document.getElementById('eventList');
+      wrap.innerHTML = '';
+      const events = getHouseEvents();
+      if (events.length === 0) {
+        wrap.innerHTML = '<div style="color:#fff; font-weight:600;">No house events available.</div>';
+        return;
+      }
+      events.forEach(e => {
+  // If admin or defaultEvents specify a direct route (like /alumni-school), use it
+  const link = e.link && e.link.trim()
+    ? e.link
+    : (e.title.toLowerCase().replace(/\s+/g, '_') + '_school.html');
+
+  wrap.innerHTML += `
+    <div class="event-card" onclick="window.location.href='${link}'">
+      ${e.title}
+    </div>
+  `;
+});
+    }
+
+    renderEvents();
+
+    // Live sync with admin changes
+    window.addEventListener('storage', (e) => {
+      if (['eventCards', 'deletedDefaults'].includes(e.key)) {
+        renderEvents();
+      }
+    });
+  </script>
+</body>
+</html>

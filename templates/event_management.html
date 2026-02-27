@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EventHive | Admin Event Management</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 40px;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #E6EBE0, #CDE7E2);
+  color: #1E3A3A;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Back Button */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 25px;
+  background: linear-gradient(90deg, #2D767F, #3A9A9A);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 24px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(45, 118, 127, 0.4);
+  transition: transform 0.25s ease, background 0.3s ease;
+  z-index: 10;
+}
+.back-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, #3A9A9A, #2D767F);
+}
+
+/* Container */
+.container {
+  max-width: 600px;
+  margin: 80px auto;
+  background: #ffffffee;
+  border-radius: 20px;
+  box-shadow: 0 10px 45px rgba(0, 0, 0, 0.1);
+  padding: 45px 40px;
+  border-top: 6px solid #2D767F;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 35px;
+  font-weight: 700;
+  color: #204E4A;
+  letter-spacing: 0.03em;
+}
+
+/* Form Styles */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 35px;
+  justify-content: center;
+}
+
+input, select {
+  flex: 1 1 230px;
+  border-radius: 12px;
+  border: 1.5px solid #BFD8D2;
+  padding: 14px 12px;
+  font-size: 1rem;
+  background: #F8F9F7;
+  color: #1E3A3A;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input::placeholder, select option:first-child {
+  color: #888;
+}
+
+input:focus, select:focus {
+  border-color: #2D767F;
+  box-shadow: 0 0 6px rgba(45, 118, 127, 0.3);
+}
+
+/* Dropdown */
+select {
+  background-color: #F8F9F7;
+  color: #1E3A3A;
+}
+select option {
+  background-color: #ffffff;
+  color: #1E3A3A;
+}
+
+/* Add Button */
+button#addCardBtn {
+  flex: 1 1 100%;
+  padding: 14px 0;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #2D767F, #3A9A9A);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 8px 25px rgba(45, 118, 127, 0.4);
+  transition: 0.3s;
+}
+button#addCardBtn:hover {
+  background: linear-gradient(90deg, #3A9A9A, #2D767F);
+  transform: translateY(-2px);
+}
+
+/* Card List */
+.card-list {
+  margin-top: 20px;
+}
+
+.card-item {
+  background: #F8F9F7;
+  border-left: 6px solid #3A9A9A;
+  padding: 16px 20px;
+  margin-bottom: 15px;
+  border-radius: 14px;
+  color: #1E3A3A;
+  font-weight: 600;
+  font-size: 1.05rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+}
+.card-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.1);
+}
+
+.card-category {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  margin-left: 10px;
+  color: #2D767F;
+}
+
+/* Delete Button */
+.del-btn {
+  background: linear-gradient(90deg, #E94E4E, #C13F3F);
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  padding: 7px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 20px rgba(233, 78, 78, 0.25);
+  transition: 0.25s ease;
+}
+.del-btn:hover {
+  background: linear-gradient(90deg, #C13F3F, #E94E4E);
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .container { width: 90vw; padding: 30px 20px; }
+  input, select { flex: 1 1 100%; }
+  button#addCardBtn { flex: 1 1 100%; }
+}
+</style>
+</head>
+
+<body>
+<!-- ✅ Back Button -->
+<button class="back-btn" onclick="location.href='/admin-home'">← Back</button>
+
+<div class="container">
+  <h2>Manage Events</h2>
+  <form onsubmit="return false;">
+    <input id="cardTitle" placeholder="Event Name (e.g. Product Launch)" />
+    <select id="cardCategory">
+      <option value="">Category</option>
+      <option value="school">School</option>
+      <option value="college">College</option>
+      <option value="society">Society</option>
+      <option value="house">House</option>
+      <option value="hotels">Hotels</option>
+      <option value="office">Office</option>
+      <option value="resorts">Resorts</option>
+      <option value="open field">Open Field</option>
+      <option value="hall">Hall</option>
+    </select>
+    <button id="addCardBtn">Add</button>
+  </form>
+  <div class="card-list" id="cardList"></div>
+</div>
+
+<script>
+const defaultEvents = {
+  school: [
+    {title: "Annual Day"},
+    {title: "Sports Day"},
+    {title: "Book Fair"},
+    {title: "Alumni Meet"}
+  ],
+  college: [
+    {title: "Tech Fest"},
+    {title: "Cultural Day"},
+    {title: "Hackathon"},
+    {title: "Farewell Party"}
+  ],
+  society: [
+    {title: "Cultural Evening"},
+    {title: "Movie Night"},
+    {title: "Community Picnic"}
+  ],
+  house: [
+    {title: "Birthday Party"},
+    {title: "Anniversary Celebration"},
+    {title: "Festive Dinner"}
+  ],
+  hotels: [
+    {title: "Corporate Meet"},
+    {title: "Wedding Reception"},
+    {title: "Annual Gala"}
+  ],
+  office: [
+    {title: "Conference"},
+    {title: "Team Outing"},
+    {title: "Client Appreciation Night"}
+  ],
+  resorts: [
+    {title: "Weekend Retreat"},
+    {title: "Team Building Camp"}
+  ],
+  "open field": [
+    {title: "Concert"},
+    {title: "Sports Tournament"}
+  ],
+  hall: [
+    {title: "Seminar"},
+    {title: "Exhibition"},
+    {title: "Award Ceremony"}
+  ]
+};
+
+function getDeletedDefaults() {
+  try { return JSON.parse(localStorage.getItem('deletedDefaults') || '{}'); }
+  catch { return {}; }
+}
+function saveDeletedDefaults(obj) {
+  localStorage.setItem('deletedDefaults', JSON.stringify(obj));
+}
+function loadEventCards() {
+  return JSON.parse(localStorage.getItem('eventCards') || '[]');
+}
+function saveEventCards(cards) {
+  localStorage.setItem('eventCards', JSON.stringify(cards));
+}
+function currentCategory() {
+  return document.getElementById('cardCategory').value || "school";
+}
+function getAllCardsForAdmin(cat) {
+  cat = cat || currentCategory();
+  const deleted = getDeletedDefaults()[cat] || [];
+  const customs = loadEventCards().filter(e => e.category === cat);
+  const filteredDefaults = (defaultEvents[cat]||[]).filter(d => !deleted.includes(d.title));
+  return [
+    ...filteredDefaults.map(e => ({...e, from: "default", category: cat})),
+    ...customs.map(e => ({...e, from: "custom", category: cat}))
+  ];
+}
+function renderCardList() {
+  const cat = currentCategory();
+  const cards = getAllCardsForAdmin(cat);
+  const container = document.getElementById('cardList');
+  container.innerHTML = '';
+  if(cards.length === 0) {
+    container.innerHTML='<p style="color:#1E3A3A;">No events found for this category.</p>';
+    return;
+  }
+  cards.forEach((card,idx)=>{
+    const type = card.from==="default" ? " (default)" : "";
+    const btnHtml = `<button class="del-btn" data-type="${card.from}" data-title="${card.title}" data-category="${card.category}">Delete</button>`;
+    const div = document.createElement('div');
+    div.className='card-item';
+    div.innerHTML = `${card.title} <span class="card-category">[${card.category}]${type}</span> ${btnHtml}`;
+    container.appendChild(div);
+  });
+  document.querySelectorAll('.del-btn').forEach(btn => {
+    btn.onclick = e=>{
+      const btnType = btn.getAttribute('data-type');
+      const title = btn.getAttribute('data-title');
+      const category = btn.getAttribute('data-category');
+      if(btnType === "default") {
+        let deleted = getDeletedDefaults();
+        if(!deleted[category]) deleted[category]=[];
+        deleted[category].push(title);
+        saveDeletedDefaults(deleted);
+      } else {
+        let cards = loadEventCards();
+        cards = cards.filter(c => !(c.category===category && c.title===title));
+        saveEventCards(cards);
+      }
+      renderCardList();
+    };
+  });
+}
+
+document.getElementById('cardCategory').onchange = renderCardList;
+document.getElementById('addCardBtn').onclick = () => {
+  const title = document.getElementById('cardTitle').value.trim();
+  const category = document.getElementById('cardCategory').value;
+  if(!title || !category){alert('Please fill all fields!');return;}
+  let cards = loadEventCards();
+  cards.push({title,category});
+  saveEventCards(cards);
+  renderCardList();
+  document.getElementById('cardTitle').value='';
+};
+renderCardList();
+</script>
+</body>
+</html>

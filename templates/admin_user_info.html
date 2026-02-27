@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Information - EventHive</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #E8F0F2, #C9E7E2);
+      color: #1E3A3A;
+      min-height: 100vh;
+    }
+
+    /* 🔙 Back Button */
+    .back-btn {
+      position: fixed;
+      top: 25px;
+      left: 30px;
+      background: linear-gradient(90deg, #2D767F, #3A9A9A);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 10px 22px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(45, 118, 127, 0.35);
+      transition: 0.3s;
+      text-decoration: none;
+    }
+    .back-btn:hover {
+      background: linear-gradient(90deg, #3A9A9A, #2D767F);
+      transform: translateY(-2px);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.3rem;
+      margin-bottom: 40px;
+      color: #204E4A;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .table-container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 16px 14px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    th {
+      background: linear-gradient(90deg, #2D767F, #3A9A9A);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      font-size: 0.95rem;
+      color: #1E3A3A;
+      font-weight: 500;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(45, 118, 127, 0.05);
+    }
+
+    tr:hover td {
+      background: rgba(61, 170, 183, 0.12);
+      transition: background 0.25s ease;
+    }
+
+    .no-login {
+      color: #888;
+      font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      th, td {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .table-container {
+        width: 100%;
+        border-radius: 12px;
+        overflow-x: auto;
+      }
+      table {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="/admin-home" class="back-btn">← Back</a>
+
+  <h1>Registered Users</h1>
+
+  <div class="table-container">
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Registered On</th>
+        <th>Last Login</th>
+      </tr>
+
+      {% for user in users %}
+      <tr>
+        <td>{{ user[0] }}</td>
+        <td>{{ user[1] }}</td>
+        <td>{{ user[2] }}</td>
+        <td>{{ user[3] }}</td>
+        <td>
+          {% if user[4] %}
+            {{ user[4] }}
+          {% else %}
+            <span class="no-login">Never Logged In</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+</body>
+</html>

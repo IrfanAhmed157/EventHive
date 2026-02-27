@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Account - EventHive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+      /* ✅ Updated Background */
+      background: url("{{ url_for('static', filename='images/7.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .form-container {
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(10px);
+      max-width: 410px;
+      width: 97%;
+      padding: 35px 58px 30px 48px;
+      border-radius: 36px;
+      box-shadow: 0 14px 50px rgba(35,35,35,0.20);
+      border: 2px solid #faf2c3;
+      text-align: center;
+    }
+
+    h2 {
+      font-weight: 800;
+      font-size: 2.7rem;
+      margin-bottom: 33px;
+      color: #222;
+      text-shadow: 0 2px 14px #faf2c399;
+      letter-spacing: 1.5px;
+    }
+
+    input[type="text"], 
+    input[type="email"], 
+    input[type="password"], 
+    input[type="tel"] {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      border: 2px solid #ffe066;
+      border-radius: 14px;
+      font-size: 1.13rem;
+      outline: none;
+      background-color: #f8f8f8;
+      color: #222;
+      transition: box-shadow 0.14s, background 0.20s;
+    }
+
+    input:focus {
+      box-shadow: 0 0 10px #ffe06688;
+      background: #fffbe7;
+    }
+
+    button {
+      width: 100%;
+      background: #222;
+      color: #ffe066;
+      border: none;
+      border-radius: 29px;
+      padding: 16px 0;
+      font-size: 1.21rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 16px 32px rgba(34,34,34,0.15);
+      transition: 0.15s;
+    }
+
+    button:hover {
+      background: #ffe066;
+      color: #222;
+    }
+
+    .error-message {
+      color: red;
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h2>Create an Account</h2>
+
+    <!-- ✅ Display error message from Flask -->
+    {% if error %}
+      <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <!-- ✅ Correct Flask route -->
+    <form method="POST" action="/register">
+  <input type="text" name="name" placeholder="Full Name" required />
+  <input type="email" name="email" placeholder="Email Address" required />
+  <input type="text" name="phone" placeholder="Phone Number" required />
+  <input type="password" name="password" placeholder="Password" required />
+  <input type="password" name="confirm_password" placeholder="Confirm Password" required />
+  <button type="submit">Register</button>
+
+  {% if message %}
+    <p style="color: red;">{{ message }}</p>
+  {% endif %}
+</form>
+
+
+  </div>
+</body>
+</html>

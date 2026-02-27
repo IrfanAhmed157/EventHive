@@ -1,0 +1,9 @@
+venv/
+__pyscache__/
+*.pyc
+.env
+database.db
+instance/
+node_modules/
+dist/
+build/

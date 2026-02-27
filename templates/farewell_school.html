@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Farewell Party - Registration & Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css?family=Montserrat:700,500,400&display=swap" rel="stylesheet" />
+<style>
+  @keyframes vibrantWave {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(270deg, #ff7e5f, #feb47b, #86a8e7, #91eae4);
+    background-size: 600% 600%;
+    animation: vibrantWave 20s ease infinite;
+    color: #222;
+  }
+  .container {
+    background: #fff;
+    border-radius: 28px;
+    padding: 50px 60px;
+    max-width: 520px;
+    width: 90%;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+  h2 {
+    font-weight: 700;
+    font-size: 2.8rem;
+    margin-bottom: 36px;
+    color: #ff7e5f;
+    text-shadow: 0 0 12px #ff7e5fbb;
+  }
+  .form-group {
+    margin-bottom: 28px;
+    text-align: left;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.16rem;
+    color: #2d2d2d;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1.15rem;
+    border-radius: 20px;
+    border: 2px solid #ff7e5f;
+    background-color: #fff0f2;
+    color: #2d2d2d;
+    box-shadow: inset 0 4px 10px #ffb3ab;
+    transition: all 0.3s ease;
+  }
+  input:focus, select:focus {
+    border-color: #ff4d3e;
+    box-shadow: 0 0 18px #ff4d3eba;
+    background-color: #ffe0e2;
+  }
+  select[multiple] {
+    height: 90px;
+  }
+  .btn-main {
+    width: 100%;
+    padding: 18px 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    color: #fff;
+    box-shadow: 0 10px 38px #ff7e5faa;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .btn-main:hover {
+    background: #ff4d3e;
+    box-shadow: 0 12px 44px #ff4d3ebb;
+  }
+  .summary {
+    background: #ffe0e2;
+    padding: 40px 50px;
+    border-radius: 28px;
+    margin-bottom: 40px;
+    box-shadow: 0 0 40px #ff7e5faa;
+    font-size: 1.3rem;
+    line-height: 1.9;
+    color: #2d2d2d;
+    font-weight: 700;
+  }
+  .summary div {
+    margin-bottom: 20px;
+  }
+  .note {
+    margin-top: -18px;
+    margin-bottom: 28px;
+    font-weight: 600;
+    color: #ff7e5f;
+    font-size: 1rem;
+  }
+  .qr-section {
+    margin: 30px auto 50px;
+    background: #ffe0e2;
+    border-radius: 28px;
+    padding: 42px 42px;
+    max-width: 240px;
+    box-shadow: 0 0 44px #ff7e5f;
+    text-align: center;
+  }
+  img.qr {
+    width: 195px;
+    height: 195px;
+    margin-bottom: 22px;
+    border-radius: 16px;
+    border: 3px solid #ff7e5f;
+  }
+  .confirmation {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ff7e5f;
+    text-shadow: 0 0 20px #ff7e5fbb;
+    margin-top: 50px;
+  }
+  @media(max-width: 640px) {
+    .container {
+      padding: 48px 30px;
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    .btn-main {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+
+</head>
+<body>
+<div class="container">
+    <h2>Farewell Party Registration</h2>
+    <form id="regform">
+        <div class="form-group">
+            <label for="schoolname">School Name</label>
+            <input type="text" id="schoolname" required />
+        </div>
+        <div class="form-group">
+            <label for="coordinator">Coordinator Name</label>
+            <input type="text" id="coordinator" required />
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+        </div>
+        <div class="form-group">
+            <label for="phone">Contact Number</label>
+            <input type="tel" id="phone" required />
+        </div>
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="schooladdress" required />
+        </div>
+        <div class="form-group">
+            <label for="date;">Date of event</label>
+            <input type="date" style="font-size: 20px;" id="date" required />
+        </div>
+        <div class="form-group">
+            <label for="altphone">Alternate Number</label>
+            <input type="tel" id="altphone" />
+        </div>
+        <div class="form-group">
+            <label for="diet">Dietary Restrictions</label>
+            <select id="diet" multiple>
+                <option value="none">None</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="halal">Halal</option>
+                <option value="glutenfree">Gluten-Free</option>
+            </select>
+        </div>
+        <div class="form-group summary">
+            <strong>Our Organization Charges a Flat Fee:</strong><br />
+            <span style="font-size: 2rem; color:#d44;">₹30,000</span><br/>
+        </div>
+        <div class="note">
+            * Caterer cost varies based on people and menu selection.
+        </div>
+        <button type="submit" class="btn-main">Proceed to Payment</button>
+    </form>
+    <div id="summarySection" class="summary"></div>
+    <div id="scannerSection" class="qr-section"></div>
+    <div id="confirmation" class="confirmation"></div>
+</div>
+
+<script>
+const form = document.getElementById('regform');
+const summaryDiv = document.getElementById('summarySection');
+const scannerDiv = document.getElementById('scannerSection');
+const confirmDiv = document.getElementById('confirmation');
+
+// Function to save new booking data for admin dashboard tracking in localStorage
+function saveNewBookingForAdmin(booking) {
+  try {
+    let allNewBookings = JSON.parse(localStorage.getItem('newBookingsForAdmin') || '[]');
+    allNewBookings.push(booking);
+    localStorage.setItem('newBookingsForAdmin', JSON.stringify(allNewBookings));
+  } catch (e) {
+    console.error('Error saving admin booking:', e);
+  }
+}
+
+form.onsubmit = function(e) {
+  e.preventDefault();
+  form.style.display='none';
+
+  // Show summary
+  summaryDiv.innerHTML= `
+    <div><strong>Flat Event Cost:</strong> ₹30,000</div>
+    <div><strong>Advance (50%):</strong> ₹15,000</div>
+    <div><strong>Remaining Balance:</strong> ₹15,000</div>
+    <button class="btn-main" id="payBtn">Proceed to Pay</button>
+  `;
+  summaryDiv.style.display='block';
+
+  document.getElementById('payBtn').onclick = function() {
+    summaryDiv.style.display='none';
+
+    // Show QR code payment
+    scannerDiv.innerHTML= `
+      <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=195x195&data=upi://pay?pa=your-org@upi&am=15000" alt="Scan QR to Pay" />
+      <div>Scan this QR to pay ₹15,000 in advance</div>
+      <button class="btn-main" id="confirmBtn">I've Paid</button>
+    `;
+    scannerDiv.style.display='block';
+
+    document.getElementById('confirmBtn').onclick = function() {
+      scannerDiv.style.display='none';
+
+      // Create booking object from form inputs
+      const booking = {
+        collegeName: document.getElementById('schoolname').value.trim(),
+        coordinatorName: document.getElementById('coordinator').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        altPhone: document.getElementById('altphone').value.trim(),
+        address: document.getElementById('schooladdress').value.trim(),
+        date: document.getElementById('date').value,
+        diet: Array.from(document.getElementById('diet').selectedOptions).map(o => o.value).join(", "),
+        flatFee: 30000,
+        paidAmount: 15000,
+        bookingDate: new Date().toISOString()
+      };
+
+      // Save booking info to localStorage for admin dashboard
+      saveNewBookingForAdmin(booking);
+
+      // Show confirmation message
+      confirmDiv.innerHTML= `
+        <div class="confirmation">Registration and advance payment successful! 🎉<br />
+  Details and team leader number will be sent to your registered email and phone number shortly.</div>
+      `;
+      confirmDiv.style.display='block';
+
+      // ✅ Redirect after 4 seconds
+      setTimeout(() => {
+        window.location.href = "/user-home";
+      }, 7000);
+    }
+  }
+} 
+</script>
+</body>
+</html>

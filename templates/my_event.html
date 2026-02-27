@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>My Booked Events</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  body {
+    font-family: 'Rubik', sans-serif;
+    background: url("{{ url_for('static', filename='images/22.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+    margin: 0; padding: 40px 12px;
+    color: #33475b;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    text-align: center;
+  }
+  .container {
+    background: #ffffffcc;
+    border-radius: 26px;
+    max-width: 740px;
+    width: 100%;
+    box-shadow: 0 20px 48px rgba(99,123,160,0.20);
+    padding: 36px 28px 32px 28px;
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 36px;
+    color: #1f2a44;
+    text-shadow: 0 1px 4px #c4d7e0;
+  }
+  #cartEventsList {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .event-card {
+    background: linear-gradient(to right, #74b9ff, #4a90e2);
+    padding: 24px;
+    border-radius: 22px;
+    color: white;
+    box-shadow: 0 10px 36px rgba(39,82,152,0.4);
+    position: relative;
+    text-align: left;
+  }
+  .event-name {
+    font-size: 1.32rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.2);
+  }
+  .event-details {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+  .event-cost {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #cae4f7;
+    margin-bottom: 16px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .no-events {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #6a7a99;
+    margin: 58px 0 36px;
+  }
+  button.cancel-btn {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: #ff6e6e;
+    border: none;
+    padding: 9px 18px;
+    font-weight: 700;
+    color: white;
+    font-size: 1.02rem;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #ff6e6ea1;
+    transition: background-color 0.25s ease;
+    letter-spacing: 0.01em;
+  }
+  button.cancel-btn:hover {
+    background-color: #d72e2e;
+    box-shadow: 0 7px 22px #d72e2eaa;
+  }
+  a.btn-back-to-home {
+    display: inline-block;
+    margin-top: 40px;
+    background: #4a90e2;
+    color: white;
+    font-weight: 700;
+    font-size: 1.14rem;
+    padding: 14px 48px;
+    border-radius: 28px;
+    box-shadow: 0 6px 22px #4a90e2aa;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease;
+    text-align: center;
+    width: auto;
+  }
+  a.btn-back-to-home:hover {
+    background: #265fb6;
+    box-shadow: 0 10px 34px #265fb667;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>My Booked Events</h1>
+    <div id="cartEventsList"></div>
+    <a href="/user-home" class="btn-back-to-home">&#8592; Back to Home</a>
+  </div>
+
+  <script>
+  // 🔹 Fetch bookings safely
+  function getAllBookings() {
+    try {
+      const data = JSON.parse(localStorage.getItem("newBookingsForAdmin") || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  // 🔹 Save all bookings
+  function saveAllBookings(bookings) {
+    localStorage.setItem("newBookingsForAdmin", JSON.stringify(bookings));
+  }
+
+  // 🔹 Filter bookings for this user
+  function getUserBookings() {
+    const all = getAllBookings();
+    const userEmail = localStorage.getItem("currentUserEmail");
+return all.filter(b => b.email === userEmail);
+
+    if (!userEmail) return all; // fallback if user not logged in
+    return all.filter(b => b.email === userEmail);
+  }
+
+  // 🔹 Render bookings
+  function renderBookedEvents() {
+    const container = document.getElementById('cartEventsList');
+    const bookings = getUserBookings();
+    container.innerHTML = "";
+
+    if (bookings.length === 0) {
+      container.innerHTML = `<div class="no-events">You have no booked events yet.</div>`;
+      return;
+    }
+
+    bookings.forEach(b => {
+      container.innerHTML += `
+        <div class="event-card">
+          <div class="event-name">${b.collegeName || 'N/A'}</div>
+          <div class="event-details">Address: ${b.address || 'N/A'}</div>
+          <div class="event-details">Date: ${b.date || 'N/A'}</div>
+          <div class="event-cost">Fee: ₹${b.flatFee || 'N/A'}</div>
+          <div class="event-details">Booked On: ${b.bookingDate ? b.bookingDate.slice(0,10) : 'N/A'}</div>
+          <div class="event-details">Coordinator: ${b.coordinatorName || 'N/A'}</div>
+          <button class="cancel-btn" onclick="cancelBooking('${b.email}','${b.collegeName}')">Cancel</button>
+        </div>
+      `;
+    });
+  }
+
+  // 🔹 Cancel booking (syncs user + admin)
+  function cancelBooking(email, eventName) {
+    if (confirm("Are you sure you want to cancel this booking?")) {
+      const allBookings = getAllBookings();
+      const updatedBookings = allBookings.filter(
+        b => !(b.email === email && b.collegeName === eventName)
+      );
+
+      saveAllBookings(updatedBookings);
+
+      // Trigger event for other open tabs (admin)
+      localStorage.setItem("newBookingsForAdmin", JSON.stringify(updatedBookings));
+
+      alert("Booking cancelled successfully!");
+      renderBookedEvents();
+    }
+  }
+
+  // 🔹 Initialize on load
+  renderBookedEvents();
+
+  // 🔹 Live sync between user & admin
+  window.addEventListener('storage', function(e) {
+    if (e.key === 'newBookingsForAdmin') {
+      renderBookedEvents();
+    }
+  });
+  </script>
+</body>
+</html>

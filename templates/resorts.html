@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose a Resort Event</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='images/14.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      background-size: cover;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #225a3f;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 46px auto;
+      padding: 48px 38px 58px 38px;
+      border-radius: 48px;
+      background: rgba(240, 246, 255, 0.94);
+      box-shadow: 0 12px 40px 0 rgba(95,140,172,0.14);
+      border: 2.5px solid #b6c6e5;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 40px;
+      color: #b53c59;
+      text-shadow: 0 2px 13px #f2dbdfc0, 0 2px 7px #b6c6e578;
+      letter-spacing: 2px;
+    }
+
+    .event-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 34px;
+      margin-bottom: 28px;
+    }
+
+    .event-card {
+      background: #f8fcff;
+      color: #255073;
+      border: 2.5px solid #b6c6e5;
+      box-shadow: 0 7px 22px #b6c6e51f;
+      min-width: 200px;
+      padding: 38px 26px;
+      font-size: 1.21rem;
+      font-weight: 700;
+      color: #225a3f;
+      cursor: pointer;
+      transition: background 0.17s, box-shadow 0.15s, border-color 0.13s, color 0.12s;
+      user-select: none;
+      text-align: center;
+    }
+
+    .event-card:hover,
+    .event-card.selected {
+      background: #e6f7fe;
+      color: #900021;
+      border-color: #f9c5ce;
+      box-shadow: 0 14px 32px #b53c59a1;
+    }
+    .back-btn {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    background: rgba(22, 20, 19, 0.92);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #4b2c7399;
+    transition: background 0.2s ease;
+  }
+  .back-btn:hover {
+    background: rgba(22, 20, 19, 0.92);
+  }
+  </style>
+</head>
+<body>
+     <button class="back-btn" onclick="location.href='/organize'">← Back</button>
+
+  <div class="container">
+    <div class="title">Choose a Resort Event to Organize</div>
+    <div class="event-list" id="eventList"></div>
+  </div>
+
+  <script>
+    const thisCategory = 'resorts';
+
+    // Default Resort Events
+    const defaultEvents = [
+  { title: "Reception", link: "/reception-resort" },
+  { title: "Concerts", link: "/concert-resort" },
+  { title: "Birthday Party", link: "/birthday-resort" },
+  { title: "Anniversary", link: "/anniversary-resort" },
+  { title: "Farewell Party", link: "/farewell-resort" },
+  { title: "Themed Party", link: "/theme-resort" }
+];
+
+
+    // Load Admin Data
+    function loadAdminData() {
+      const eventCards = JSON.parse(localStorage.getItem('eventCards') || '[]');
+      const deletedDefaults = JSON.parse(localStorage.getItem('deletedDefaults') || '{}');
+      return { eventCards, deletedDefaults };
+    }
+
+    // Merge Defaults + Admin Updates
+    function getResortEvents() {
+      const { eventCards, deletedDefaults } = loadAdminData();
+      const deleted = (deletedDefaults['resorts'] || []);
+      const customs = eventCards.filter(e => e.category === 'resorts');
+      const filteredDefaults = defaultEvents.filter(e => !deleted.includes(e.title));
+      return [...filteredDefaults, ...customs];
+    }
+
+    // Render Events
+    function renderEvents() {
+      const wrap = document.getElementById('eventList');
+      wrap.innerHTML = '';
+      const events = getResortEvents();
+      if (events.length === 0) {
+        wrap.innerHTML = '<div style="color:#fff; font-weight:600;">No resort events available.</div>';
+        return;
+      }
+      events.forEach(e => {
+  // If admin or defaultEvents specify a direct route (like /alumni-school), use it
+  const link = e.link && e.link.trim()
+    ? e.link
+    : (e.title.toLowerCase().replace(/\s+/g, '_') + '_school.html');
+
+  wrap.innerHTML += `
+    <div class="event-card" onclick="window.location.href='${link}'">
+      ${e.title}
+    </div>
+  `;
+});
+    }
+
+    renderEvents();
+
+    // Auto-update on admin changes
+    window.addEventListener('storage', (e) => {
+      if (['eventCards', 'deletedDefaults'].includes(e.key)) {
+        renderEvents();
+      }
+    });
+  </script>
+</body>
+</html>

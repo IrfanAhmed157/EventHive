@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Select Login Type - EventHive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+   body, html {
+      margin: 0; 
+      padding: 0; 
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+      /* Updated Background (NO image, luxury neutral) */
+     background: url("{{ url_for('static', filename='images/3.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      background-color: darkgrey;
+      padding: 50px 60px;
+      border-radius: 25px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+      max-width: 420px;
+      width: 100%;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+      color: black;
+      text-shadow: 0 0 4px #aaa;
+    }
+
+    p {
+      font-size: 1.15rem;
+      margin-bottom: 38px;
+      color: black;
+      line-height: 1.5;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+    }
+
+    button {
+      background: linear-gradient(145deg, #d4af37 0%, #ffd700 100%);
+      border: none;
+      border-radius: 50px;
+      color: black;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 17px 50px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Get Started with Your Account</h2>
+    <p>If you already have an account, login below. Otherwise, register now to join EventHive.</p>
+
+    <div class="btn-group">
+      <button onclick="location.href='/user-login'">Login</button>
+      <button onclick="location.href='/register'">Register</button>
+    </div>
+  </div>
+</body>
+</html>

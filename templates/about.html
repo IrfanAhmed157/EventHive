@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us | EventHive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- same CSS as you gave --- */
+    body {
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='images/17.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Montserrat',Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+      color: #453960;
+    }
+    .container {
+      max-width: 860px;
+      margin: 54px auto 44px auto;
+      padding: 48px 44px 66px 44px;
+      border-radius: 44px;
+      background: rgba(252, 248, 243, 0.97);
+      border-radius: 46px;
+      box-shadow: 0 14px 50px 0 rgba(187,166,204,0.15);
+      border: 2.5px solid #b1b5d9;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .container::after {
+      content: '';
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 60% 45%, #edebe7 50%, #f7f3ff 100%);
+      opacity: 0.5;
+      z-index: 0;
+    }
+    .title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #a06db0;
+      text-shadow: 0 2px 14px #d3bcbc70, 0 2px 7px #b1b5d9a2;
+      margin-bottom: 22px;
+      position: relative;
+      letter-spacing: 2.1px;
+      z-index: 1;
+    }
+    .subtitle {
+      font-size: 1.28rem;
+      color: #6b7fa0;
+      font-weight: 600;
+      margin-bottom: 36px;
+      z-index: 1;
+      position: relative;
+      letter-spacing: 1px;
+    }
+    .about-section {
+      font-size: 1.13rem;
+      margin-bottom: 32px;
+      line-height: 1.75;
+      z-index: 1;
+      position: relative;
+      background: #f9f7fc;
+      color: #665c63;
+      border-radius: 18px;
+      padding: 18px 16px 16px 16px;
+      box-shadow: 0 3px 16px #b6a9e5a8;
+      display: inline-block;
+      max-width: 95%;
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 28px 0 34px 0;
+      font-size: 1.05rem;
+      z-index: 1;
+      position: relative;
+      background: #f7ecfc;
+      color: #a06db0;
+      border-radius: 12px;
+      box-shadow: 0 1px 6px #ddc9fe14;
+      display: inline-block;
+      min-width: 60%;
+      max-width: 95%;
+    }
+    .feature-list li {
+      padding: 0.6em 0.5em;
+      border-bottom: 1px dashed #e7daf8;
+      margin-bottom: 0.4em;
+      transition: background 0.18s;
+    }
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+    .feature-list li:hover {
+      background: #f6eaff;
+      color: #7e429d;
+    }
+    .contact-section {
+      margin-top: 38px;
+      padding-top: 27px;
+      border-top: 2px solid #e6d0ff;
+      max-width: 430px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .contact-title {
+      font-size: 1.25rem;
+      color: #b1895c;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .contact-details {
+      font-size: 1.1rem;
+      color: #54446c;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+      margin: 0 auto 10px auto;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .contact-icon {
+      font-size: 1.2em;
+      margin-right: 4px;
+      color: #d7a758;
+    }
+    .contact-link {
+      color: #6b7fa0;
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 600;
+    }
+    .contact-link:hover {
+      color: #a06db0;
+      text-decoration: underline;
+    }
+    .cta {
+      background: linear-gradient(115deg, #fbe9c6 0%, #efe6ff 100%);
+      color: #a06db0;
+      border-radius: 11px;
+      font-weight: 800;
+    }
+    @media (max-width: 599px) {
+      .container {
+        padding: 18px 4vw 30px 4vw;
+      }
+      .about-section, .feature-list {
+        max-width: 100%;
+        padding: 10px 5px;
+      }
+      .contact-section {
+        padding-top: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title" id="about-title">About EventHive</div>
+    <div class="subtitle" id="about-tagline">Bringing Communities Together, One Event at a Time</div>
+
+    <div class="about-section" id="about-description">
+      EventHive is your go-to platform for organizing, managing, and discovering unforgettable events! 
+      Our dedicated team believes that every occasion, big or small, deserves to be celebrated with passion and creativity.
+      <br><br>
+      From grand weddings and corporate retreats to society festivals or lively ground concerts, we provide tools and inspiration for seamless, joyful celebrations.
+    </div>
+
+    <div class="subtitle">Why Choose Us?</div>
+    <ul class="feature-list" id="feature-list">
+      <li>Comprehensive event solutions for halls, hotels, grounds, resorts, societies, and offices</li>
+      <li>Tailored event planning and user-friendly event selector</li>
+      <li>Expertise in both intimate gatherings and large-scale public events</li>
+      <li>Passionate, experienced team making your event journey stress-free and memorable</li>
+    </ul>
+
+    <div class="contact-section">
+      <div class="contact-title">Contact Us</div>
+      <div class="contact-details" id="contact-details">
+        <div class="contact-row">
+          <span class="contact-icon">&#128222;</span>
+          <span id="contact-phone">+91 98765 43210</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-icon">&#9993;</span>
+          <a href="mailto:contact@eventhive.com" id="contact-email" class="contact-link">contact@eventhive.com</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-icon">&#127968;</span>
+          <span id="contact-address">221B Event Avenue, Bengaluru, India</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-section" id="about-footer" style="background:#efe7fa; margin-top: 42px; font-weight:700">
+      Let’s make your next event unforgettable with EventHive!
+    </div>
+  </div>
+
+  <script>
+    // Load about data from localStorage (set by admin)
+    const aboutData = JSON.parse(localStorage.getItem('eventHiveAboutData') || '{}');
+
+    if (aboutData.title) document.getElementById('about-title').textContent = aboutData.title;
+    if (aboutData.tagline) document.getElementById('about-tagline').textContent = aboutData.tagline;
+    if (aboutData.description) document.getElementById('about-description').innerHTML = aboutData.description;
+    if (Array.isArray(aboutData.features)) {
+      const list = document.getElementById('feature-list');
+      list.innerHTML = '';
+      aboutData.features.forEach(f => {
+        const li = document.createElement('li');
+        li.textContent = f;
+        list.appendChild(li);
+      });
+    }
+    if (aboutData.phone) document.getElementById('contact-phone').textContent = aboutData.phone;
+    if (aboutData.email) {
+      document.getElementById('contact-email').textContent = aboutData.email;
+      document.getElementById('contact-email').href = `mailto:${aboutData.email}`;
+    }
+    if (aboutData.address) document.getElementById('contact-address').textContent = aboutData.address;
+    if (aboutData.footer) document.getElementById('about-footer').textContent = aboutData.footer;
+
+    // Auto update when admin changes data
+    window.addEventListener('storage', e => {
+      if (e.key === 'eventHiveAboutData') location.reload();
+    });
+  </script>
+</body>
+</html>

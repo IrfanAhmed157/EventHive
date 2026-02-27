@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Team Management | EventHive</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 40px 12px;
+    min-height: 100vh;
+    background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+    display: flex;
+    justify-content: center;
+    color: #333;
+  }
+  .back-btn {
+  position: fixed;
+  top: 20px;
+  left: 25px;
+  background: linear-gradient(90deg, #84fab0 0%, #8fd3f4 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 10px 24px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(74,183,255,0.6);
+  transition: transform 0.25s ease, background 0.3s ease;
+  z-index: 10;
+}
+.back-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, #6c6fff, #4ab7ff);
+}
+  .container {
+    background-color: #ffffffdd;
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 680px;
+    width: 100%;
+    box-shadow: 0 14px 36px rgba(134, 182, 220, 0.70);
+  }
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #236d98;
+    text-shadow: 1px 1px 5px #cdf0fdaa;
+  }
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+  input {
+    flex: 1 1 45%;
+    background: #e3f2fd;
+    border: 2px solid #90caf9;
+    padding: 16px 18px;
+    font-size: 1.1rem;
+    border-radius: 14px;
+    color: #0d3c61;
+    outline-offset: 3px;
+    outline-color: #64b5f6;
+    transition: border-color 0.3s;
+  }
+  input:focus {
+    border-color: #0d47a1;
+  }
+  input::placeholder {
+    color: #63a4ff;
+  }
+  button {
+    flex: 1 1 100%;
+    background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+    border: none;
+    border-radius: 26px;
+    font-size: 1.35rem;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 28px #00bcd499;
+    user-select: none;
+    transition: background-color 0.3s ease;
+    padding: 16px 0;
+  }
+  button:hover {
+    background-color: #0277bd;
+  }
+  .team-list {
+    max-height: 480px;
+    overflow-y: auto;
+    background: #e3f2fdcc;
+    border-radius: 20px;
+    padding: 26px 32px;
+    box-shadow: 0 20px 48px rgba(0,170,255,0.2) inset;
+  }
+  .team-item {
+    background: #ffffffee;
+    border-left: 8px solid #00aaff;
+    padding: 18px 26px;
+    margin-bottom: 22px;
+    border-radius: 17px;
+    font-weight: 600;
+    font-size: 1.16rem;
+    color: #0370a0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 30px rgba(0,168,250,0.35);
+    user-select: none;
+  }
+  .team-info {
+    max-width: 70%;
+  }
+  .team-leader {
+    margin-bottom: 5px;
+  }
+  .team-contact, .team-members {
+    font-weight: 500;
+    font-size: 1rem;
+    color: #025f77;
+  }
+  .del-btn {
+    background-color: #ef5350;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 22px;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #ef5350aa;
+    transition: background-color 0.3s ease;
+  }
+  .del-btn:hover {
+    background-color: #b71c1c;
+  }
+  @media (max-width: 700px) {
+    input {
+      flex: 1 1 100%;
+    }
+    .team-info {
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+
+<body>
+    <button class="back-btn" onclick="location.href='/admin-home'">← Back</button>
+
+  <div class="container">
+    <h1>Team Management</h1>
+
+    <form id="teamForm" autocomplete="off">
+      <input type="text" id="leaderName" placeholder="Team Leader Name" required />
+      <input type="tel" id="leaderContact" placeholder="Contact Number" pattern="\d{10}" required />
+      <input type="number" id="teamMembers" placeholder="No. of Members" min="1" max="50" required />
+      <button type="submit">Add Team</button>
+    </form>
+
+    <div class="team-list" id="teamList"></div>
+  </div>
+
+  <script>
+  const sampleTeams = [
+    {leader: "Raghav Sharma", contact: "9876543210", members: 7},
+    {leader: "Aarav Patel", contact: "9123456780", members: 12},
+    {leader: "Fatima Khan", contact: "9988776655", members: 4},
+    {leader: "Zain Ali", contact: "9012345678", members: 9},
+    {leader: "Priya Singh", contact: "9876501234", members: 11},
+    {leader: "Nisha Bano", contact: "9045678901", members: 6},
+    {leader: "Suresh Gupta", contact: "9456789012", members: 5},
+    {leader: "Mohammed Raza", contact: "9345678901", members: 10},
+    {leader: "Anjali Verma", contact: "9567890123", members: 3},
+    {leader: "Imran Sheikh", contact: "9234567890", members: 8}
+  ];
+
+  function loadTeams() {
+    try { return JSON.parse(localStorage.getItem('teams')) || []; }
+    catch { return []; }
+  }
+
+  function saveTeams(teams) {
+    localStorage.setItem('teams', JSON.stringify(teams));
+  }
+
+  function renderTeams() {
+    let teams = loadTeams();
+    const container = document.getElementById('teamList');
+    container.innerHTML = '';
+    if (teams.length === 0) {
+      container.innerHTML = '<p>No teams available</p>';
+      return;
+    }
+    teams.forEach((team, i) => {
+      const div = document.createElement('div');
+      div.className = 'team-item';
+      div.innerHTML = `
+        <div class="team-info">
+          <div class="team-leader">👑 ${team.leader}</div>
+          <div class="team-contact">📞 ${team.contact}</div>
+          <div class="team-members">👥 ${team.members} Members</div>
+        </div>
+        <button class="del-btn" data-index="${i}">Delete</button>
+      `;
+      container.appendChild(div);
+    });
+    document.querySelectorAll('.del-btn').forEach(btn => {
+      btn.onclick = e => {
+        const idx = +e.target.getAttribute('data-index');
+        teams = loadTeams();
+        teams.splice(idx, 1);
+        saveTeams(teams);
+        renderTeams();
+      };
+    });
+  }
+
+  document.getElementById('teamForm').onsubmit = function(e) {
+    e.preventDefault();
+    const leader = document.getElementById('leaderName').value.trim();
+    const contact = document.getElementById('leaderContact').value.trim();
+    const members = Number(document.getElementById('teamMembers').value);
+    if (!leader || !/^\d{10}$/.test(contact) || members < 1) {
+      alert('Enter valid name, 10-digit contact, and member count');
+      return;
+    }
+    let teams = loadTeams();
+    if (teams.length >= 10) {
+      alert('Maximum 10 teams allowed');
+      return;
+    }
+    teams.push({leader, contact, members});
+    saveTeams(teams);
+    renderTeams();
+    e.target.reset();
+  };
+
+  if (loadTeams().length === 0) saveTeams(sampleTeams);
+  renderTeams();
+  </script>
+</body>
+</html>
